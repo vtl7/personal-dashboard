@@ -36,7 +36,7 @@ async function pushOutbox(): Promise<{ ok: number; failed: number }> {
   for (const entry of entries) {
     if (entry.attempts >= MAX_ATTEMPTS) continue;
     try {
-      const res = await fetch("/api/sync/push", {
+      const res = await fetch("/api/backend/v1/sync", {
         method: "POST",
         headers: { "Content-Type": "application/json" },
         body: JSON.stringify(entry),
@@ -83,6 +83,31 @@ async function pushOutbox(): Promise<{ ok: number; failed: number }> {
       } else if (entry.operation === "DELETE" && entry.entity === "project") {
         await db.projects.where("clientId").equals(entry.entityClientId).delete();
       }
+
+      // Analog Health:
+      if (entry.operation === "CREATE" && entry.entity === "health") {
+        await db.healthMetrics.where("clientId").equals(entry.entityClientId).modify({
+          id: result.id,
+          _dirty: 0
+        });
+      } else if (entry.operation === "UPDATE" && entry.entity === "health") {
+        await db.healthMetrics.where("clientId").equals(entry.entityClientId).modify({ _dirty: 0 });
+      } else if (entry.operation === "DELETE" && entry.entity === "health") {
+        await db.healthMetrics.where("clientId").equals(entry.entityClientId).delete();
+      }
+
+      // Analog Calendar:
+      if (entry.operation === "CREATE" && entry.entity === "calendar") {
+        await db.calendarEvents.where("clientId").equals(entry.entityClientId).modify({
+          id: result.id,
+          _dirty: 0
+        });
+      } else if (entry.operation === "UPDATE" && entry.entity === "calendar") {
+        await db.calendarEvents.where("clientId").equals(entry.entityClientId).modify({ _dirty: 0 });
+      } else if (entry.operation === "DELETE" && entry.entity === "calendar") {
+        await db.calendarEvents.where("clientId").equals(entry.entityClientId).delete();
+      }
+
       await db.outbox.delete(entry.id!);
       ok++;
     } catch (err) {
@@ -98,33 +123,88 @@ async function pushOutbox(): Promise<{ ok: number; failed: number }> {
 
 async function pull(): Promise<void> {
   const since = await getLastPulledAt();
-  const res = await fetch(`/api/sync/pull?since=${encodeURIComponent(since ?? "")}`);
+  const res = await fetch(`/api/backend/v1/sync/changes?since=${encodeURIComponent(since ?? "")}`);
   if (!res.ok) throw new Error(`Pull HTTP ${res.status}`);
-  const data = (await res.json()) as {
-    serverTime: string;
-    todos: LocalTodo[];
-    projects: LocalProject[];
-    deletedTodoIds: string[];
-    deletedProjectIds: string[];
-  };
-  await db.transaction("rw", db.todos, db.projects, async () => {
-    for (const t of data.todos) {
-      const existing = await db.todos.get(t.id);
-      // Last-Write-Wins: nur ueberschreiben, wenn Server neuer ODER lokal nicht dirty
-      if (!existing || (!existing._dirty && new Date(t.updatedAt) > new Date(existing.updatedAt))) {
-        await db.todos.put({ ...t, _dirty: 0, _deleted: 0, _syncedAt: nowIso() });
+  const data = await res.json();
+  
+  await db.transaction("rw", db.todos, db.projects, db.healthMetrics, db.calendarEvents, async () => {
+    // Falls data im alten Format ist (mit changes array)
+    const changes = data.changes || [];
+    for (const item of changes) {
+      if (item.entity === "health") {
+        if (item.operation === "DELETE") {
+           await db.healthMetrics.where("id").equals(item.id).delete();
+        } else {
+           const local = await db.healthMetrics.where("id").equals(item.id).first();
+           if (local && local._dirty) continue; // skip if local changes pending
+           await db.healthMetrics.put({
+              id: item.id,
+              clientId: local?.clientId || item.id,
+              athleteId: local?.athleteId || "sync",
+              date: item.payload.metric_date,
+              hrv: item.payload.hrv_value,
+              restingHeartRate: item.payload.resting_heart_rate,
+              sleepScore: item.payload.sleep_score,
+              weight: item.payload.weight_kg,
+              notes: item.payload.notes,
+              createdAt: local?.createdAt || new Date().toISOString(),
+              updatedAt: new Date().toISOString(),
+              _dirty: 0,
+              _deleted: 0
+           });
+        }
+      } else if (item.entity === "calendar") {
+        if (item.operation === "DELETE") {
+           await db.calendarEvents.where("id").equals(item.id).delete();
+        } else {
+           const local = await db.calendarEvents.where("id").equals(item.id).first();
+           if (local && local._dirty) continue;
+           await db.calendarEvents.put({
+              id: item.id,
+              clientId: local?.clientId || item.id,
+              athleteId: local?.athleteId || "sync",
+              scheduledDate: item.payload.scheduled_date,
+              title: item.payload.title,
+              durationMinutes: item.payload.duration_minutes,
+              activityType: local?.activityType || item.payload.activity_type || "RUNNING",
+              intensity: item.payload.intensity || local?.intensity || "EASY",
+              instructions: item.payload.instructions,
+              status: item.payload.status === "PENDING" ? "PLANNED" : (item.payload.status || "PLANNED"),
+              createdAt: local?.createdAt || new Date().toISOString(),
+              updatedAt: new Date().toISOString(),
+              _dirty: 0,
+              _deleted: 0
+           });
+        }
       }
     }
-    for (const p of data.projects) {
-      const existing = await db.projects.get(p.id);
-      if (!existing || (!existing._dirty && new Date(p.updatedAt) > new Date(existing.updatedAt))) {
-        await db.projects.put({ ...p, _dirty: 0, _deleted: 0, _syncedAt: nowIso() });
+
+    // Wenn data die neuen entities enthaelt (todos, projects):
+    if (data.todos) {
+      for (const t of data.todos) {
+        const existing = await db.todos.get(t.id);
+        if (!existing || (!existing._dirty && new Date(t.updatedAt) > new Date(existing.updatedAt))) {
+          await db.todos.put({ ...t, _dirty: 0, _deleted: 0, _syncedAt: nowIso() });
+        }
       }
     }
-    for (const id of data.deletedTodoIds) await db.todos.delete(id);
-    for (const id of data.deletedProjectIds) await db.projects.delete(id);
+    if (data.projects) {
+      for (const p of data.projects) {
+        const existing = await db.projects.get(p.id);
+        if (!existing || (!existing._dirty && new Date(p.updatedAt) > new Date(existing.updatedAt))) {
+          await db.projects.put({ ...p, _dirty: 0, _deleted: 0, _syncedAt: nowIso() });
+        }
+      }
+    }
+    if (data.deletedTodoIds) for (const id of data.deletedTodoIds) await db.todos.delete(id);
+    if (data.deletedProjectIds) for (const id of data.deletedProjectIds) await db.projects.delete(id);
   });
-  await setLastPulledAt(data.serverTime);
+  
+  if (data.serverTimestamp) {
+    await setLastPulledAt(data.serverTimestamp);
+  } else if (data.serverTime) {
+    await setLastPulledAt(data.serverTime);
+  }
 }
 
 export async function syncNow(): Promise<{ pushed: number; pullOk: boolean }> {

@@ -42,9 +42,44 @@ export interface LocalProject {
   _syncedAt?: string;
 }
 
+export interface LocalHealthMetric {
+  id: string;
+  clientId: string;
+  athleteId: string;
+  date: string;
+  hrv?: number;
+  restingHeartRate?: number;
+  sleepScore?: number;
+  weight?: number;
+  notes?: string;
+  createdAt: string;
+  updatedAt: string;
+  _dirty: 0 | 1;
+  _deleted: 0 | 1;
+  _syncedAt?: string;
+}
+
+export interface LocalCalendarEvent {
+  id: string;
+  clientId: string;
+  athleteId: string;
+  scheduledDate: string;
+  title?: string;
+  durationMinutes?: number;
+  activityType: string;
+  intensity: string;
+  instructions?: string;
+  status: string; // e.g. PLANNED, COMPLETED, MISSED
+  createdAt: string;
+  updatedAt: string;
+  _dirty: 0 | 1;
+  _deleted: 0 | 1;
+  _syncedAt?: string;
+}
+
 export interface OutboxEntry {
   id?: number;
-  entity: "todo" | "project";
+  entity: "todo" | "project" | "health" | "calendar";
   entityClientId: string;
   operation: "CREATE" | "UPDATE" | "DELETE";
   payload: unknown;
@@ -62,6 +97,8 @@ export interface MetaEntry {
 class DashboardDB extends Dexie {
   todos!: Table<LocalTodo, string>;
   projects!: Table<LocalProject, string>;
+  healthMetrics!: Table<LocalHealthMetric, string>;
+  calendarEvents!: Table<LocalCalendarEvent, string>;
   outbox!: Table<OutboxEntry, number>;
   meta!: Table<MetaEntry, string>;
 
@@ -77,6 +114,15 @@ class DashboardDB extends Dexie {
     this.version(2).stores({
       todos: "id, clientId, area, status, dueDate, projectId, _dirty, estimatedMinutes",
       projects: "id, clientId, area, status, _dirty",
+      outbox: "++id, entity, entityClientId, queuedAt",
+      meta: "key",
+    });
+    // v3: health und calendar hinzugefuegt
+    this.version(3).stores({
+      todos: "id, clientId, area, status, dueDate, projectId, _dirty, estimatedMinutes",
+      projects: "id, clientId, area, status, _dirty",
+      healthMetrics: "id, clientId, athleteId, date, _dirty",
+      calendarEvents: "id, clientId, athleteId, scheduledDate, status, _dirty",
       outbox: "++id, entity, entityClientId, queuedAt",
       meta: "key",
     });

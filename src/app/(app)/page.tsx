@@ -48,7 +48,7 @@ export default function DashboardPage() {
     return (
       <div className="flex flex-col items-center justify-center h-64 space-y-4">
         <div className="w-8 h-8 border-4 border-vital-cyan border-t-transparent rounded-full animate-spin"></div>
-        <p className="text-muted-foreground font-mono text-sm">Lade VitalityAI Dashboard...</p>
+        <p className="text-muted-foreground font-mono text-base md:text-sm">Lade VitalityAI Dashboard...</p>
       </div>
     );
   }
@@ -59,7 +59,7 @@ export default function DashboardPage() {
         <CardContent className="flex flex-col items-center justify-center p-8 space-y-4 text-center">
           <AlertTriangle className="h-12 w-12 text-signal-rose" />
           <h2 className="text-xl font-bold text-signal-rose">Server nicht erreichbar</h2>
-          <p className="text-sm text-signal-rose/80">
+          <p className="text-base md:text-sm text-signal-rose/80">
             {error instanceof Error ? error.message : "Unbekannter Fehler"}
           </p>
           <Button onClick={() => refetch()} variant="outline" className="mt-4 border-signal-rose text-signal-rose hover:bg-signal-rose/20">
@@ -95,7 +95,7 @@ export default function DashboardPage() {
             <h1 className="text-2xl font-bold tracking-tight text-foreground">Cockpit</h1>
             {generated_at && (
               <div className="flex items-center gap-1.5 mt-1 bg-accent/20 px-2 py-0.5 rounded-md border border-border/40">
-                <span className="text-xs text-muted-foreground">
+                <span className="text-sm md:text-xs text-muted-foreground">
                   Stand: {format(new Date(generated_at), "HH:mm")}
                 </span>
                 <Button variant="ghost" size="icon" onClick={() => refetch()} className="h-5 w-5 text-muted-foreground hover:text-foreground">
@@ -104,14 +104,14 @@ export default function DashboardPage() {
               </div>
             )}
           </div>
-          <p className="text-muted-foreground text-sm mt-1">VitalityAI Analyse für {display_name}</p>
+          <p className="text-muted-foreground text-base md:text-sm mt-1">VitalityAI Analyse für {display_name}</p>
         </div>
         {recommendation && (
           <div className="flex flex-wrap items-center gap-2">
-            <Badge variant="outline" className="text-xs py-1 bg-accent/30 text-muted-foreground border-border/50">
+            <Badge variant="outline" className="text-sm md:text-xs py-1 bg-accent/30 text-muted-foreground border-border/50">
               Training State: <span className="font-semibold text-foreground ml-1">{recommendation.training_state}</span>
             </Badge>
-            <Badge className="text-xs py-1 bg-vital-cyan text-primary-foreground">
+            <Badge className="text-sm md:text-xs py-1 bg-vital-cyan text-primary-foreground">
               {recommendation.fitness_recommendation}
             </Badge>
           </div>
@@ -127,7 +127,7 @@ export default function DashboardPage() {
           {recommendation && (
             <Card className="border-l-4 border-l-vital-violet shadow-sm bg-card overflow-hidden">
               <CardHeader className="bg-vital-violet/5 pb-4 border-b border-border/50">
-                <CardTitle className="flex items-center gap-2 text-lg text-vital-violet">
+                <CardTitle className="flex items-center gap-2 text-xl md:text-lg text-vital-violet">
                   <Brain className="h-5 w-5" />
                   Coach Empfehlung
                   <SourceBadge source="Coach" />
@@ -138,7 +138,7 @@ export default function DashboardPage() {
               </CardHeader>
               <CardContent className="pt-6 space-y-6">
                 {insights_text && (
-                  <div className="text-sm leading-relaxed text-muted-foreground bg-background rounded-lg p-4 border border-border/50">
+                  <div className="text-base md:text-sm leading-relaxed text-muted-foreground bg-background rounded-lg p-4 border border-border/50">
                     {insights_text}
                   </div>
                 )}
@@ -148,19 +148,19 @@ export default function DashboardPage() {
                     <div className="absolute top-0 right-0 w-24 h-24 bg-vital-cyan/5 rounded-bl-full -mr-4 -mt-4" />
                     <div className="flex items-start justify-between relative">
                       <div>
-                        <h3 className="font-semibold text-lg text-foreground flex items-center gap-2">
+                        <h3 className="font-semibold text-xl md:text-lg text-foreground flex items-center gap-2">
                           {recommendation.primary_option.title}
                         </h3>
-                        <p className="text-sm text-muted-foreground mt-1">
+                        <p className="text-base md:text-sm text-muted-foreground mt-1">
                           Intensität: <span className="font-medium text-vital-cyan">{recommendation.primary_option.intensity}</span>
                         </p>
                       </div>
-                      <Badge variant="secondary" className="bg-vital-cyan/10 text-vital-cyan border-none text-sm px-3">
+                      <Badge variant="secondary" className="bg-vital-cyan/10 text-vital-cyan border-none text-base md:text-sm px-3">
                         {recommendation.primary_option.duration_minutes} min
                       </Badge>
                     </div>
                     {recommendation.primary_option.instructions && recommendation.primary_option.instructions.length > 0 && (
-                      <ul className="list-disc list-inside text-sm text-muted-foreground space-y-1 relative">
+                      <ul className="list-disc list-inside text-base md:text-sm text-muted-foreground space-y-1 relative">
                         {recommendation.primary_option.instructions.map((inst, i) => (
                           <li key={i}>{inst}</li>
                         ))}
@@ -171,10 +171,10 @@ export default function DashboardPage() {
 
                 {recommendation.stop_criteria && recommendation.stop_criteria.length > 0 && (
                   <div className="p-4 bg-signal-rose/5 border border-signal-rose/20 rounded-xl">
-                    <h4 className="text-sm font-semibold text-signal-rose flex items-center gap-2 mb-2">
+                    <h4 className="text-base md:text-sm font-semibold text-signal-rose flex items-center gap-2 mb-2">
                       <AlertTriangle className="h-4 w-4" /> Abbruchkriterien
                     </h4>
-                    <ul className="list-disc list-inside text-sm text-signal-rose/80 space-y-1">
+                    <ul className="list-disc list-inside text-base md:text-sm text-signal-rose/80 space-y-1">
                       {recommendation.stop_criteria.map((c, i) => (
                         <li key={i}>{c}</li>
                       ))}
@@ -196,7 +196,7 @@ export default function DashboardPage() {
               </CardHeader>
               <CardContent className="p-0 flex-1">
                 <div className="p-4 border-b border-border/50 bg-background/50">
-                  <h4 className="text-xs font-semibold text-muted-foreground uppercase tracking-wider mb-3 flex items-center justify-between">
+                  <h4 className="text-sm md:text-xs font-semibold text-muted-foreground uppercase tracking-wider mb-3 flex items-center justify-between">
                     <span>Lauf-Prognosen</span>
                     <SourceBadge source="RNZ" />
                   </h4>
@@ -204,17 +204,17 @@ export default function DashboardPage() {
                     <div className="space-y-3">
                       {predictions.map((p, i) => (
                         <div key={i} className="flex items-center justify-between">
-                          <span className="text-sm font-medium">{formatDistance(p.distance_meters)}</span>
-                          <span className="text-sm text-vital-cyan font-mono">{formatDuration(p.predicted_seconds)}</span>
+                          <span className="text-base md:text-sm font-medium">{formatDistance(p.distance_meters)}</span>
+                          <span className="text-base md:text-sm text-vital-cyan font-mono">{formatDuration(p.predicted_seconds)}</span>
                         </div>
                       ))}
                     </div>
                   ) : (
-                    <p className="text-sm text-muted-foreground">— keine Daten</p>
+                    <p className="text-base md:text-sm text-muted-foreground">— keine Daten</p>
                   )}
                 </div>
                 <div className="p-4">
-                  <h4 className="text-xs font-semibold text-muted-foreground uppercase tracking-wider mb-3 flex items-center justify-between">
+                  <h4 className="text-sm md:text-xs font-semibold text-muted-foreground uppercase tracking-wider mb-3 flex items-center justify-between">
                     <span>Aktive Ziele</span>
                     <SourceBadge source="Coach" />
                   </h4>
@@ -223,13 +223,13 @@ export default function DashboardPage() {
                       {dashboard_goals.map((g) => (
                         <div key={g.id} className="flex flex-col space-y-1 p-3 rounded-lg bg-background border border-border/50">
                           <div className="flex items-center justify-between">
-                            <span className="font-medium text-sm">{g.name || "Ohne Titel"}</span>
+                            <span className="font-medium text-base md:text-sm">{g.name || "Ohne Titel"}</span>
                             <Badge variant={g.status === "on_track" ? "default" : "secondary"} className="text-[10px]">
                               {g.status}
                             </Badge>
                           </div>
                           {g.target_date && (
-                            <p className="text-xs text-muted-foreground">
+                            <p className="text-sm md:text-xs text-muted-foreground">
                               Ziel: {format(new Date(g.target_date), "dd.MM.yyyy")}
                             </p>
                           )}
@@ -237,10 +237,10 @@ export default function DashboardPage() {
                       ))}
                     </div>
                   ) : (
-                    <p className="text-sm text-muted-foreground">— keine Ziele</p>
+                    <p className="text-base md:text-sm text-muted-foreground">— keine Ziele</p>
                   )}
 
-                  <h4 className="text-xs font-semibold text-muted-foreground uppercase tracking-wider mt-5 mb-3 flex items-center justify-between">
+                  <h4 className="text-sm md:text-xs font-semibold text-muted-foreground uppercase tracking-wider mt-5 mb-3 flex items-center justify-between">
                     <span>Wettkämpfe</span>
                     <SourceBadge source="Coach" />
                   </h4>
@@ -249,11 +249,11 @@ export default function DashboardPage() {
                       {competitions.map((c) => (
                         <div key={c.id} className="flex flex-col space-y-1 p-3 rounded-lg bg-background border border-border/50 border-l-2 border-l-signal-rose">
                           <div className="flex items-center justify-between">
-                            <span className="font-medium text-sm">{c.name || "Ohne Titel"}</span>
+                            <span className="font-medium text-base md:text-sm">{c.name || "Ohne Titel"}</span>
                           </div>
                           <div className="flex items-center gap-2 mt-1">
                             {c.target_date && (
-                              <span className="text-xs text-muted-foreground">
+                              <span className="text-sm md:text-xs text-muted-foreground">
                                 {format(new Date(c.target_date), "dd.MM.yyyy")}
                               </span>
                             )}
@@ -265,7 +265,7 @@ export default function DashboardPage() {
                       ))}
                     </div>
                   ) : (
-                    <p className="text-sm text-muted-foreground">— keine Wettkämpfe</p>
+                    <p className="text-base md:text-sm text-muted-foreground">— keine Wettkämpfe</p>
                   )}
                 </div>
               </CardContent>
@@ -288,8 +288,8 @@ export default function DashboardPage() {
                     {planned_workouts.map((pw) => (
                       <div key={pw.id} className="flex items-center justify-between p-3 rounded-lg border border-border/50 bg-background relative overflow-hidden group">
                         <div className="relative z-10">
-                          <p className="font-medium text-sm">{pw.title}</p>
-                          <p className="text-xs text-muted-foreground mt-1">
+                          <p className="font-medium text-base md:text-sm">{pw.title}</p>
+                          <p className="text-sm md:text-xs text-muted-foreground mt-1">
                             {format(new Date(pw.scheduled_date), "EEEE, dd.MM.", { locale: de })} • {pw.duration_minutes} min • {pw.intensity}
                           </p>
                         </div>
@@ -304,7 +304,7 @@ export default function DashboardPage() {
                 ) : (
                   <div className="flex flex-col items-center justify-center h-full text-center space-y-2 opacity-60">
                     <CalendarDays className="h-8 w-8 text-muted-foreground" />
-                    <p className="text-sm text-muted-foreground">Keine Workouts geplant.</p>
+                    <p className="text-base md:text-sm text-muted-foreground">Keine Workouts geplant.</p>
                   </div>
                 )}
               </CardContent>
@@ -328,24 +328,24 @@ export default function DashboardPage() {
                   {workouts.slice(0, 5).map((w) => (
                     <div key={w.workout_id} className="p-4 flex items-center justify-between hover:bg-muted/30 transition-colors">
                       <div className="flex flex-col gap-1">
-                        <span className="font-medium text-sm">{w.workout_type}</span>
-                        <span className="text-xs text-muted-foreground">{format(new Date(w.started_at), "dd.MM.yyyy HH:mm")}</span>
+                        <span className="font-medium text-base md:text-sm">{w.workout_type}</span>
+                        <span className="text-sm md:text-xs text-muted-foreground">{format(new Date(w.started_at), "dd.MM.yyyy HH:mm")}</span>
                       </div>
                       <div className="flex items-center gap-6 text-right">
                         <div className="flex flex-col gap-1">
-                          <span className="text-sm font-medium">{formatDistance(w.distance_meters)}</span>
-                          <span className="text-xs text-muted-foreground">{formatDuration(w.duration_seconds)}</span>
+                          <span className="text-base md:text-sm font-medium">{formatDistance(w.distance_meters)}</span>
+                          <span className="text-sm md:text-xs text-muted-foreground">{formatDuration(w.duration_seconds)}</span>
                         </div>
                         <div className="flex flex-col gap-1 w-20">
-                          <span className="text-sm font-mono">{formatPace(w.average_pace_seconds_per_km)}</span>
-                          <span className="text-xs text-muted-foreground">{w.average_heart_rate ? `${Math.round(w.average_heart_rate)} bpm` : "—"}</span>
+                          <span className="text-base md:text-sm font-mono">{formatPace(w.average_pace_seconds_per_km)}</span>
+                          <span className="text-sm md:text-xs text-muted-foreground">{w.average_heart_rate ? `${Math.round(w.average_heart_rate)} bpm` : "—"}</span>
                         </div>
                       </div>
                     </div>
                   ))}
                 </div>
               ) : (
-                <div className="p-6 text-center text-sm text-muted-foreground">— keine Daten</div>
+                <div className="p-6 text-center text-base md:text-sm text-muted-foreground">— keine Daten</div>
               )}
             </CardContent>
           </Card>
@@ -364,19 +364,19 @@ export default function DashboardPage() {
             </CardHeader>
             <CardContent className="p-4 grid grid-cols-2 gap-4">
               <div className="space-y-1">
-                <p className="text-xs text-muted-foreground flex items-center gap-1">
+                <p className="text-sm md:text-xs text-muted-foreground flex items-center gap-1">
                   HRV <SourceBadge source="AH" />
                 </p>
                 <p className="text-xl font-semibold">{health?.hrv_value ? `${Math.round(health.hrv_value)} ms` : "—"}</p>
               </div>
               <div className="space-y-1">
-                <p className="text-xs text-muted-foreground flex items-center gap-1">
+                <p className="text-sm md:text-xs text-muted-foreground flex items-center gap-1">
                   Ruhepuls <SourceBadge source="AH" />
                 </p>
                 <p className="text-xl font-semibold">{health?.resting_heart_rate ? `${Math.round(health.resting_heart_rate)} bpm` : "—"}</p>
               </div>
               <div className="space-y-1">
-                <p className="text-xs text-muted-foreground flex items-center gap-1">
+                <p className="text-sm md:text-xs text-muted-foreground flex items-center gap-1">
                   Schlaf <SourceBadge source="SLP" />
                 </p>
                 <p className="text-xl font-semibold">
@@ -384,7 +384,7 @@ export default function DashboardPage() {
                 </p>
               </div>
               <div className="space-y-1">
-                <p className="text-xs text-muted-foreground flex items-center gap-1">
+                <p className="text-sm md:text-xs text-muted-foreground flex items-center gap-1">
                   Gewicht <SourceBadge source="AH" />
                 </p>
                 <p className="text-xl font-semibold">{health?.weight_kg ? `${health.weight_kg.toFixed(1)} kg` : "—"}</p>
@@ -408,19 +408,19 @@ export default function DashboardPage() {
                 <>
                   <div className="grid grid-cols-2 gap-4">
                     <div className="space-y-1">
-                      <p className="text-xs text-muted-foreground">VO2max (effektiv)</p>
+                      <p className="text-sm md:text-xs text-muted-foreground">VO2max (effektiv)</p>
                       <p className="text-xl font-semibold text-vital-cyan">{analytics.effective_vo2max?.toFixed(1) || "—"}</p>
                     </div>
                     <div className="space-y-1">
-                      <p className="text-xs text-muted-foreground">Fitness (CTL)</p>
+                      <p className="text-sm md:text-xs text-muted-foreground">Fitness (CTL)</p>
                       <p className="text-xl font-semibold">{analytics.fitness_ctl ? Math.round(analytics.fitness_ctl) : "—"}</p>
                     </div>
                     <div className="space-y-1">
-                      <p className="text-xs text-muted-foreground">Ermüdung (ATL)</p>
+                      <p className="text-sm md:text-xs text-muted-foreground">Ermüdung (ATL)</p>
                       <p className="text-xl font-semibold">{analytics.fatigue_atl ? Math.round(analytics.fatigue_atl) : "—"}</p>
                     </div>
                     <div className="space-y-1">
-                      <p className="text-xs text-muted-foreground">Form (TSB)</p>
+                      <p className="text-sm md:text-xs text-muted-foreground">Form (TSB)</p>
                       <p className={cn("text-xl font-semibold", 
                         (analytics.performance_tsb && analytics.performance_tsb > 0) ? "text-signal-mint" : 
                         (analytics.performance_tsb && analytics.performance_tsb < -20) ? "text-signal-rose" : "text-foreground"
@@ -430,8 +430,8 @@ export default function DashboardPage() {
                     </div>
                     <div className="space-y-1 col-span-2 border-t border-border/50 pt-4 mt-1">
                       <div className="flex items-center justify-between">
-                        <p className="text-xs text-muted-foreground">A:C Ratio</p>
-                        <p className={cn("text-sm font-semibold", 
+                        <p className="text-sm md:text-xs text-muted-foreground">A:C Ratio</p>
+                        <p className={cn("text-base md:text-sm font-semibold", 
                           (analytics.acute_chronic_workload_ratio && analytics.acute_chronic_workload_ratio > 1.3) ? "text-signal-rose" : 
                           (analytics.acute_chronic_workload_ratio && analytics.acute_chronic_workload_ratio < 0.8) ? "text-signal-amber" : "text-signal-mint"
                         )}>
@@ -444,8 +444,8 @@ export default function DashboardPage() {
                   {analytics.marathon_shape_percent !== null && analytics.marathon_shape_percent !== undefined && (
                     <div className="space-y-2 pt-2">
                       <div className="flex items-center justify-between">
-                        <p className="text-xs font-medium">Marathon-Shape</p>
-                        <p className="text-xs font-mono">{Math.round(analytics.marathon_shape_percent)}%</p>
+                        <p className="text-sm md:text-xs font-medium">Marathon-Shape</p>
+                        <p className="text-sm md:text-xs font-mono">{Math.round(analytics.marathon_shape_percent)}%</p>
                       </div>
                       <div className="h-2 bg-accent rounded-full overflow-hidden">
                         <div 
@@ -457,7 +457,7 @@ export default function DashboardPage() {
                   )}
                 </>
               ) : (
-                <p className="text-sm text-muted-foreground text-center py-4">— keine Daten</p>
+                <p className="text-base md:text-sm text-muted-foreground text-center py-4">— keine Daten</p>
               )}
             </CardContent>
           </Card>
@@ -476,26 +476,26 @@ export default function DashboardPage() {
             <CardContent className="p-0">
               <div className="grid grid-cols-2 divide-x divide-y divide-border/50 border-b border-border/50">
                 <div className="p-4 space-y-1">
-                  <p className="text-xs text-muted-foreground">Woche</p>
-                  <p className="text-lg font-semibold">{formatDistanceInt(stats?.week?.distance)}</p>
-                  <p className="text-xs text-muted-foreground">{formatDurationH(stats?.week?.duration)} • {stats?.week?.count || 0}x</p>
+                  <p className="text-sm md:text-xs text-muted-foreground">Woche</p>
+                  <p className="text-xl md:text-lg font-semibold">{formatDistanceInt(stats?.week?.distance)}</p>
+                  <p className="text-sm md:text-xs text-muted-foreground">{formatDurationH(stats?.week?.duration)} • {stats?.week?.count || 0}x</p>
                 </div>
                 <div className="p-4 space-y-1">
-                  <p className="text-xs text-muted-foreground">Monat</p>
-                  <p className="text-lg font-semibold">{formatDistanceInt(stats?.month?.distance)}</p>
-                  <p className="text-xs text-muted-foreground">{formatDurationH(stats?.month?.duration)} • {stats?.month?.count || 0}x</p>
+                  <p className="text-sm md:text-xs text-muted-foreground">Monat</p>
+                  <p className="text-xl md:text-lg font-semibold">{formatDistanceInt(stats?.month?.distance)}</p>
+                  <p className="text-sm md:text-xs text-muted-foreground">{formatDurationH(stats?.month?.duration)} • {stats?.month?.count || 0}x</p>
                 </div>
               </div>
               <div className="grid grid-cols-2 divide-x divide-border/50">
                 <div className="p-4 space-y-1 bg-background/50">
-                  <p className="text-xs text-muted-foreground">Jahr</p>
-                  <p className="text-lg font-semibold">{formatDistanceInt(stats?.year?.distance)}</p>
-                  <p className="text-xs text-muted-foreground">{formatDurationH(stats?.year?.duration)}</p>
+                  <p className="text-sm md:text-xs text-muted-foreground">Jahr</p>
+                  <p className="text-xl md:text-lg font-semibold">{formatDistanceInt(stats?.year?.distance)}</p>
+                  <p className="text-sm md:text-xs text-muted-foreground">{formatDurationH(stats?.year?.duration)}</p>
                 </div>
                 <div className="p-4 space-y-1 bg-background/50">
-                  <p className="text-xs text-muted-foreground">Gesamt</p>
-                  <p className="text-lg font-semibold">{formatDistanceInt(stats?.total?.distance)}</p>
-                  <p className="text-xs text-muted-foreground">{formatDurationH(stats?.total?.duration)}</p>
+                  <p className="text-sm md:text-xs text-muted-foreground">Gesamt</p>
+                  <p className="text-xl md:text-lg font-semibold">{formatDistanceInt(stats?.total?.distance)}</p>
+                  <p className="text-sm md:text-xs text-muted-foreground">{formatDurationH(stats?.total?.duration)}</p>
                 </div>
               </div>
             </CardContent>

@@ -109,10 +109,25 @@ export default function DashboardPage() {
         {recommendation && (
           <div className="flex flex-wrap items-center gap-2">
             <Badge variant="outline" className="text-sm md:text-xs py-1 bg-accent/30 text-muted-foreground border-border/50">
-              Training State: <span className="font-semibold text-foreground ml-1">{recommendation.training_state}</span>
+              Training State: <span className="font-semibold text-foreground ml-1">
+                {
+                  recommendation.training_state === "BASE_BUILD" ? "Grundlagenaufbau" :
+                  recommendation.training_state === "RACE_SPECIFIC" ? "Wettkampf-Vorbereitung" :
+                  recommendation.training_state === "TAPER" ? "Tapering" :
+                  recommendation.training_state === "RECOVERY" ? "Erholung" :
+                  recommendation.training_state === "RETURN_TO_RUN" ? "Wiedereinstieg" :
+                  recommendation.training_state === "PAUSED" ? "Pausiert" :
+                  recommendation.training_state
+                }
+              </span>
             </Badge>
             <Badge className="text-sm md:text-xs py-1 bg-vital-cyan text-primary-foreground">
-              {recommendation.fitness_recommendation}
+              {
+                recommendation.fitness_recommendation === "STANDARD" ? "Normale Belastung" :
+                recommendation.fitness_recommendation === "CAUTION" ? "Vorsicht (Reduziert)" :
+                recommendation.fitness_recommendation === "PAUSE_RECOMMENDED" ? "Pause empfohlen" :
+                recommendation.fitness_recommendation
+              }
             </Badge>
           </div>
         )}

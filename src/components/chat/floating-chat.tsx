@@ -1,7 +1,7 @@
 "use client";
 
 import * as React from "react";
-import { useChat, ChatResponse } from "@/lib/api/client";
+import { useChat, ChatResponse, useChatHistory } from "@/lib/api/client";
 import { Input } from "@/components/ui/input";
 import { Button } from "@/components/ui/button";
 import { Send, Loader2, User, Bot, MessageCircle } from "lucide-react";
@@ -22,9 +22,25 @@ export function FloatingChat() {
   const [isOpen, setIsOpen] = React.useState(false);
   const [messages, setMessages] = React.useState<ChatMessage[]>([]);
   const [input, setInput] = React.useState("");
+  const [hasLoadedHistory, setHasLoadedHistory] = React.useState(false);
   const chatMutation = useChat();
+  const { data: historyData, isLoading: historyLoading } = useChatHistory();
   const qc = useQueryClient();
   const scrollRef = React.useRef<HTMLDivElement>(null);
+
+  React.useEffect(() => {
+    if (historyData?.messages && !hasLoadedHistory) {
+      const historyMessages: ChatMessage[] = historyData.messages.map((m, idx) => ({
+        id: `hist-${idx}`,
+        role: m.role as "user" | "assistant",
+        content: m.content,
+        model: m.model,
+        tokens: m.tokens,
+      }));
+      setMessages((prev) => [...historyMessages, ...prev]);
+      setHasLoadedHistory(true);
+    }
+  }, [historyData, hasLoadedHistory]);
 
   React.useEffect(() => {
     if (scrollRef.current) {
@@ -92,10 +108,17 @@ export function FloatingChat() {
         
         <div className="flex-1 flex flex-col min-h-0 bg-background/50">
           <div ref={scrollRef} className="flex-1 overflow-y-auto p-4 space-y-4">
-            {messages.length === 0 && (
+            {messages.length === 0 && !historyLoading && (
               <div className="flex flex-col items-center justify-center h-full text-center space-y-3 opacity-60">
                 <Bot className="h-12 w-12 text-vital-violet" />
                 <p className="text-base md:text-sm">Wie kann ich heute bei deinem Training helfen?</p>
+              </div>
+            )}
+
+            {historyLoading && (
+              <div className="flex flex-col items-center justify-center h-full text-center space-y-3 opacity-60">
+                <Loader2 className="h-8 w-8 animate-spin text-vital-violet" />
+                <p className="text-sm">Lade Chat-Verlauf...</p>
               </div>
             )}
 

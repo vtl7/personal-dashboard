@@ -37,7 +37,7 @@ export function MobileBottomNav() {
         "safe-bottom",
       )}
     >
-      <div className="grid grid-cols-2 h-14">
+      <div className="flex justify-around items-center h-14">
         {items.map((item) => {
           const active = path === item.href || (item.href !== "/" && path.startsWith(item.href));
           const Icon = item.icon;

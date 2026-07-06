@@ -4,48 +4,65 @@
 
 @layer base {
   :root {
-    --background: 0 0% 100%;
-    --foreground: 0 0% 6%;
-    --card: 0 0% 100%;
-    --card-foreground: 0 0% 6%;
-    --popover: 0 0% 100%;
-    --popover-foreground: 0 0% 6%;
-    --primary: 76 100% 50%;          /* Brand accent (Lime) */
-    --primary-foreground: 0 0% 6%;
-    --secondary: 240 5% 96%;
-    --secondary-foreground: 0 0% 6%;
-    --muted: 240 5% 96%;
-    --muted-foreground: 240 4% 46%;
-    --accent: 240 5% 96%;
-    --accent-foreground: 0 0% 6%;
-    --destructive: 0 84% 60%;
-    --destructive-foreground: 0 0% 98%;
-    --border: 240 6% 90%;
-    --input: 240 6% 90%;
-    --ring: 76 100% 50%;
-    --radius: 0.75rem;
+    /* VitalityAI Design System: Dark-first approach */
+    --background: 220 49% 8%; /* #0B1220 */
+    --foreground: 214 32% 91%; /* #E2E8F0 */
+    
+    --card: 221 46% 12%; /* #111A2E */
+    --card-foreground: 214 32% 91%; /* #E2E8F0 */
+    
+    --popover: 221 46% 14%; /* slightly lighter than card */
+    --popover-foreground: 214 32% 91%;
+    
+    /* Tokens */
+    --vital-cyan: 188 86% 53%; /* #22D3EE */
+    --vital-violet: 258 90% 66%; /* #8B5CF6 */
+    --signal-amber: 38 92% 50%; /* #F59E0B */
+    --signal-rose: 350 89% 60%; /* #F43F5E */
+    --signal-mint: 158 64% 52%; /* #34D399 */
+    
+    --primary: var(--vital-cyan);
+    --primary-foreground: 220 49% 8%; /* Dark text on cyan */
+    
+    --secondary: var(--vital-violet);
+    --secondary-foreground: 214 32% 91%;
+    
+    --muted: 221 46% 16%;
+    --muted-foreground: 215 20% 65%; /* #94A3B8 */
+    
+    --accent: 221 46% 16%;
+    --accent-foreground: 214 32% 91%;
+    
+    --destructive: var(--signal-rose);
+    --destructive-foreground: 214 32% 91%;
+    
+    --border: 221 46% 18%; /* Dark border */
+    --input: 221 46% 18%;
+    --ring: var(--vital-cyan);
+    --radius: 1rem; /* 2xl border radius as per spec */
   }
 
+  /* Force dark mode tokens everywhere */
   .dark {
-    --background: 0 0% 6%;
-    --foreground: 0 0% 98%;
-    --card: 0 0% 9%;
-    --card-foreground: 0 0% 98%;
-    --popover: 0 0% 11%;             /* opake Dropdown-Flaeche, etwas heller als card */
-    --popover-foreground: 0 0% 98%;
-    --primary: 76 100% 50%;
-    --primary-foreground: 0 0% 6%;
-    --secondary: 0 0% 12%;
-    --secondary-foreground: 0 0% 98%;
-    --muted: 0 0% 12%;
-    --muted-foreground: 240 5% 65%;
-    --accent: 0 0% 14%;
-    --accent-foreground: 0 0% 98%;
-    --destructive: 0 62% 45%;
-    --destructive-foreground: 0 0% 98%;
-    --border: 0 0% 16%;
-    --input: 0 0% 16%;
-    --ring: 76 100% 50%;
+    --background: 220 49% 8%;
+    --foreground: 214 32% 91%;
+    --card: 221 46% 12%;
+    --card-foreground: 214 32% 91%;
+    --popover: 221 46% 14%;
+    --popover-foreground: 214 32% 91%;
+    --primary: var(--vital-cyan);
+    --primary-foreground: 220 49% 8%;
+    --secondary: var(--vital-violet);
+    --secondary-foreground: 214 32% 91%;
+    --muted: 221 46% 16%;
+    --muted-foreground: 215 20% 65%;
+    --accent: 221 46% 16%;
+    --accent-foreground: 214 32% 91%;
+    --destructive: var(--signal-rose);
+    --destructive-foreground: 214 32% 91%;
+    --border: 221 46% 18%;
+    --input: 221 46% 18%;
+    --ring: var(--vital-cyan);
   }
 
   * {

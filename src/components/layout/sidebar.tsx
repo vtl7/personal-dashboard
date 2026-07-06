@@ -34,7 +34,6 @@ interface NavItem {
 
 export const NAV_ITEMS: NavItem[] = [
   { href: "/", label: "Dashboard", icon: LayoutDashboard, mobileNav: true },
-  { href: "/chat", label: "Coach Chat", icon: Sparkles, mobileNav: true },
 ];
 
 const SETTINGS_ITEM: NavItem | null = null;

@@ -20,12 +20,13 @@ const config: Config = {
         border: "hsl(var(--border))",
         input: "hsl(var(--input))",
         ring: "hsl(var(--ring))",
-        // Brand-Akzentfarben (anpassbar)
-        brand: { lime: "#AAFF00", black: "#0A0A0A" },
-        // Domain colors
-        priv: "#60A5FA",
-        fh: "#A78BFA",
-        biz: "#AAFF00",
+        // VitalityAI Tokens
+        "vital-cyan": "hsl(var(--vital-cyan))",
+        "vital-violet": "hsl(var(--vital-violet))",
+        "signal-amber": "hsl(var(--signal-amber))",
+        "signal-rose": "hsl(var(--signal-rose))",
+        "signal-mint": "hsl(var(--signal-mint))",
+
       },
       borderRadius: {
         lg: "var(--radius)",

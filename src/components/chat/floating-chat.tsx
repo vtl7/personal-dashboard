@@ -91,7 +91,7 @@ export function FloatingChat() {
             {messages.length === 0 && (
               <div className="flex flex-col items-center justify-center h-full text-center space-y-3 opacity-60">
                 <Bot className="h-12 w-12 text-vital-violet" />
-                <p className="text-sm">Wie kann ich heute bei deinem Training helfen?</p>
+                <p className="text-base md:text-sm">Wie kann ich heute bei deinem Training helfen?</p>
               </div>
             )}
 
@@ -103,7 +103,7 @@ export function FloatingChat() {
                   </div>
                   <div className="flex flex-col gap-1 min-w-0">
                     <div className={cn(
-                      "rounded-2xl px-4 py-2 text-sm",
+                      "rounded-2xl px-4 py-2 text-base md:text-sm",
                       msg.role === "user" 
                         ? "bg-vital-cyan text-primary-foreground rounded-tr-sm" 
                         : "bg-card border border-border/50 text-foreground whitespace-pre-wrap rounded-tl-sm border-l-2 border-l-vital-violet"

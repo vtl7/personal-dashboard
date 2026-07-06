@@ -382,12 +382,45 @@ export default function DashboardPage() {
                 <p className="text-xl font-semibold">
                   {sleep?.duration_minutes ? formatDuration(sleep.duration_minutes * 60) : "—"}
                 </p>
+                {sleep && (sleep.sleep_quality != null || sleep.wake_count != null) && (
+                  <div className="pt-1 text-xs text-muted-foreground flex flex-col gap-0.5">
+                    {sleep.sleep_quality != null && (
+                      <div className="flex justify-between">
+                        <span>Qualität:</span>
+                        <span className="font-medium text-foreground">{sleep.sleep_quality}/5</span>
+                      </div>
+                    )}
+                    {sleep.freshness != null && (
+                      <div className="flex justify-between">
+                        <span>Frische:</span>
+                        <span className="font-medium text-foreground">{sleep.freshness}/5</span>
+                      </div>
+                    )}
+                    {sleep.daytime_tiredness != null && (
+                      <div className="flex justify-between">
+                        <span>Müdigkeit:</span>
+                        <span className="font-medium text-foreground">{sleep.daytime_tiredness}/5</span>
+                      </div>
+                    )}
+                    {(sleep.wake_count != null || sleep.wake_total_minutes != null) && (
+                      <div className="flex justify-between">
+                        <span>Wachphasen:</span>
+                        <span className="font-medium text-foreground">
+                          {sleep.wake_count ?? 0}x {sleep.wake_total_minutes ? `(${sleep.wake_total_minutes}m)` : ""}
+                        </span>
+                      </div>
+                    )}
+                  </div>
+                )}
               </div>
               <div className="space-y-1">
-                <p className="text-sm md:text-xs text-muted-foreground flex items-center gap-1">
-                  Gewicht <SourceBadge source="AH" />
+                <p className="text-sm md:text-xs text-muted-foreground flex items-center justify-between">
+                  <span className="flex items-center gap-1">Gewicht <SourceBadge source="AH" /></span>
                 </p>
                 <p className="text-xl font-semibold">{health?.weight_kg ? `${health.weight_kg.toFixed(1)} kg` : "—"}</p>
+                {health?.weight_date && (
+                  <p className="text-[10px] text-muted-foreground pt-1">Stand: {new Date(health.weight_date).toLocaleDateString('de-DE')}</p>
+                )}
               </div>
             </CardContent>
           </Card>
@@ -476,26 +509,34 @@ export default function DashboardPage() {
             <CardContent className="p-0">
               <div className="grid grid-cols-2 divide-x divide-y divide-border/50 border-b border-border/50">
                 <div className="p-4 space-y-1">
-                  <p className="text-sm md:text-xs text-muted-foreground">Woche</p>
-                  <p className="text-xl md:text-lg font-semibold">{formatDistanceInt(stats?.week?.distance)}</p>
-                  <p className="text-sm md:text-xs text-muted-foreground">{formatDurationH(stats?.week?.duration)} • {stats?.week?.count || 0}x</p>
+                  <p className="text-sm md:text-xs text-muted-foreground flex justify-between">Woche <span>{stats?.week?.count || 0}x</span></p>
+                  <div className="flex gap-3">
+                    <p className="text-lg md:text-base font-semibold">{formatDistanceInt(stats?.week?.endurance_distance ?? stats?.week?.distance)}<span className="text-xs font-normal text-muted-foreground ml-0.5">🏃</span></p>
+                    <p className="text-lg md:text-base font-semibold">{formatDurationH(stats?.week?.strength_duration ?? 0)}<span className="text-xs font-normal text-muted-foreground ml-0.5">💪</span></p>
+                  </div>
                 </div>
                 <div className="p-4 space-y-1">
-                  <p className="text-sm md:text-xs text-muted-foreground">Monat</p>
-                  <p className="text-xl md:text-lg font-semibold">{formatDistanceInt(stats?.month?.distance)}</p>
-                  <p className="text-sm md:text-xs text-muted-foreground">{formatDurationH(stats?.month?.duration)} • {stats?.month?.count || 0}x</p>
+                  <p className="text-sm md:text-xs text-muted-foreground flex justify-between">Monat <span>{stats?.month?.count || 0}x</span></p>
+                  <div className="flex gap-3">
+                    <p className="text-lg md:text-base font-semibold">{formatDistanceInt(stats?.month?.endurance_distance ?? stats?.month?.distance)}<span className="text-xs font-normal text-muted-foreground ml-0.5">🏃</span></p>
+                    <p className="text-lg md:text-base font-semibold">{formatDurationH(stats?.month?.strength_duration ?? 0)}<span className="text-xs font-normal text-muted-foreground ml-0.5">💪</span></p>
+                  </div>
                 </div>
               </div>
               <div className="grid grid-cols-2 divide-x divide-border/50">
                 <div className="p-4 space-y-1 bg-background/50">
-                  <p className="text-sm md:text-xs text-muted-foreground">Jahr</p>
-                  <p className="text-xl md:text-lg font-semibold">{formatDistanceInt(stats?.year?.distance)}</p>
-                  <p className="text-sm md:text-xs text-muted-foreground">{formatDurationH(stats?.year?.duration)}</p>
+                  <p className="text-sm md:text-xs text-muted-foreground flex justify-between">Jahr <span>{stats?.year?.count || 0}x</span></p>
+                  <div className="flex gap-3">
+                    <p className="text-lg md:text-base font-semibold">{formatDistanceInt(stats?.year?.endurance_distance ?? stats?.year?.distance)}<span className="text-xs font-normal text-muted-foreground ml-0.5">🏃</span></p>
+                    <p className="text-lg md:text-base font-semibold">{formatDurationH(stats?.year?.strength_duration ?? 0)}<span className="text-xs font-normal text-muted-foreground ml-0.5">💪</span></p>
+                  </div>
                 </div>
                 <div className="p-4 space-y-1 bg-background/50">
-                  <p className="text-sm md:text-xs text-muted-foreground">Gesamt</p>
-                  <p className="text-xl md:text-lg font-semibold">{formatDistanceInt(stats?.total?.distance)}</p>
-                  <p className="text-sm md:text-xs text-muted-foreground">{formatDurationH(stats?.total?.duration)}</p>
+                  <p className="text-sm md:text-xs text-muted-foreground flex justify-between">Gesamt <span>{stats?.total?.count || 0}x</span></p>
+                  <div className="flex gap-3">
+                    <p className="text-lg md:text-base font-semibold">{formatDistanceInt(stats?.total?.endurance_distance ?? stats?.total?.distance)}<span className="text-xs font-normal text-muted-foreground ml-0.5">🏃</span></p>
+                    <p className="text-lg md:text-base font-semibold">{formatDurationH(stats?.total?.strength_duration ?? 0)}<span className="text-xs font-normal text-muted-foreground ml-0.5">💪</span></p>
+                  </div>
                 </div>
               </div>
             </CardContent>

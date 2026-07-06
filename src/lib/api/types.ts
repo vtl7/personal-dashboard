@@ -460,6 +460,24 @@ export interface paths {
         patch?: never;
         trace?: never;
     };
+    "/api/v1/athlete/competitions": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /** Get Competitions */
+        get: operations["get_competitions_api_v1_athlete_competitions_get"];
+        put?: never;
+        /** Add Competition */
+        post: operations["add_competition_api_v1_athlete_competitions_post"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
     "/api/v1/dashboard/calendar/{workout_id}.ics": {
         parameters: {
             query?: never;
@@ -581,6 +599,36 @@ export interface components {
              */
             actions: components["schemas"]["ChatAction"][];
         };
+        /** CompetitionCreateRequest */
+        CompetitionCreateRequest: {
+            /** Name */
+            name: string;
+            /**
+             * Target Date
+             * Format: date
+             */
+            target_date: string;
+            /** Distance Meters */
+            distance_meters: number;
+            /** Location */
+            location?: string | null;
+        };
+        /** CompetitionResponse */
+        CompetitionResponse: {
+            /** Id */
+            id: string;
+            /** Name */
+            name: string;
+            /**
+             * Target Date
+             * Format: date
+             */
+            target_date: string;
+            /** Distance Meters */
+            distance_meters: number;
+            /** Location */
+            location: string | null;
+        };
         /** ConstraintCreateRequest */
         ConstraintCreateRequest: {
             /** Body Region */
@@ -685,6 +733,11 @@ export interface components {
             stats: {
                 [key: string]: components["schemas"]["WorkoutStatsResponse"];
             };
+            /**
+             * Competitions
+             * @default []
+             */
+            competitions: components["schemas"]["CompetitionResponse"][];
         };
         /** DashboardGoalResponse */
         DashboardGoalResponse: {
@@ -2025,6 +2078,72 @@ export interface operations {
                 };
                 content: {
                     "application/json": unknown;
+                };
+            };
+            /** @description Validation Error */
+            422: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["HTTPValidationError"];
+                };
+            };
+        };
+    };
+    get_competitions_api_v1_athlete_competitions_get: {
+        parameters: {
+            query?: never;
+            header?: {
+                "x-webhook-token"?: string | null;
+            };
+            path?: never;
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description Successful Response */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["CompetitionResponse"][];
+                };
+            };
+            /** @description Validation Error */
+            422: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["HTTPValidationError"];
+                };
+            };
+        };
+    };
+    add_competition_api_v1_athlete_competitions_post: {
+        parameters: {
+            query?: never;
+            header?: {
+                "x-webhook-token"?: string | null;
+            };
+            path?: never;
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["CompetitionCreateRequest"];
+            };
+        };
+        responses: {
+            /** @description Successful Response */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["CompetitionResponse"];
                 };
             };
             /** @description Validation Error */

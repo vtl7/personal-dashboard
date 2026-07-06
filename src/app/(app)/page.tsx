@@ -7,7 +7,7 @@ import { Badge } from "@/components/ui/badge";
 import { Button } from "@/components/ui/button";
 import { format } from "date-fns";
 import { de } from "@/lib/i18n/date-locale";
-import { Activity, Download, CheckCircle2, HeartPulse, Target, TrendingUp, AlertTriangle, ActivitySquare, Brain, ListOrdered, CalendarDays } from "lucide-react";
+import { Activity, Download, CheckCircle2, HeartPulse, Target, TrendingUp, AlertTriangle, ActivitySquare, Brain, ListOrdered, CalendarDays, RefreshCw } from "lucide-react";
 import { SourceBadge } from "@/components/ui/source-badge";
 import { cn } from "@/lib/utils/cn";
 
@@ -75,6 +75,8 @@ export default function DashboardPage() {
     recommendation,
     planned_workouts,
     dashboard_goals,
+    competitions,
+    generated_at,
     insights_text,
     analytics,
     health,
@@ -89,8 +91,20 @@ export default function DashboardPage() {
       {/* Header */}
       <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4">
         <div>
-          <h1 className="text-2xl font-bold tracking-tight text-foreground">Cockpit</h1>
-          <p className="text-muted-foreground text-sm">VitalityAI Analyse für {display_name}</p>
+          <div className="flex items-center gap-3">
+            <h1 className="text-2xl font-bold tracking-tight text-foreground">Cockpit</h1>
+            {generated_at && (
+              <div className="flex items-center gap-1.5 mt-1 bg-accent/20 px-2 py-0.5 rounded-md border border-border/40">
+                <span className="text-xs text-muted-foreground">
+                  Stand: {format(new Date(generated_at), "HH:mm")}
+                </span>
+                <Button variant="ghost" size="icon" onClick={() => refetch()} className="h-5 w-5 text-muted-foreground hover:text-foreground">
+                  <RefreshCw className="h-3 w-3" />
+                </Button>
+              </div>
+            )}
+          </div>
+          <p className="text-muted-foreground text-sm mt-1">VitalityAI Analyse für {display_name}</p>
         </div>
         {recommendation && (
           <div className="flex flex-wrap items-center gap-2">
@@ -224,6 +238,34 @@ export default function DashboardPage() {
                     </div>
                   ) : (
                     <p className="text-sm text-muted-foreground">— keine Ziele</p>
+                  )}
+
+                  <h4 className="text-xs font-semibold text-muted-foreground uppercase tracking-wider mt-5 mb-3 flex items-center justify-between">
+                    <span>Wettkämpfe</span>
+                    <SourceBadge source="Coach" />
+                  </h4>
+                  {competitions && competitions.length > 0 ? (
+                    <div className="space-y-3">
+                      {competitions.map((c) => (
+                        <div key={c.id} className="flex flex-col space-y-1 p-3 rounded-lg bg-background border border-border/50 border-l-2 border-l-signal-rose">
+                          <div className="flex items-center justify-between">
+                            <span className="font-medium text-sm">{c.name || "Ohne Titel"}</span>
+                          </div>
+                          <div className="flex items-center gap-2 mt-1">
+                            {c.target_date && (
+                              <span className="text-xs text-muted-foreground">
+                                {format(new Date(c.target_date), "dd.MM.yyyy")}
+                              </span>
+                            )}
+                            {c.distance_meters && (
+                              <Badge variant="outline" className="text-[10px] py-0">{formatDistance(c.distance_meters)}</Badge>
+                            )}
+                          </div>
+                        </div>
+                      ))}
+                    </div>
+                  ) : (
+                    <p className="text-sm text-muted-foreground">— keine Wettkämpfe</p>
                   )}
                 </div>
               </CardContent>

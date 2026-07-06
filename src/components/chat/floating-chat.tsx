@@ -14,6 +14,8 @@ type ChatMessage = {
   role: "user" | "assistant";
   content: string;
   isPendingConfirmation?: boolean;
+  model?: string | null;
+  tokens?: number | null;
 };
 
 export function FloatingChat() {
@@ -50,6 +52,8 @@ export function FloatingChat() {
           role: "assistant",
           content: data.reply,
           isPendingConfirmation: data.pending_confirmation,
+          model: data.model,
+          tokens: data.tokens,
         };
         setMessages((prev) => [...prev, aiMsg]);
 
@@ -110,6 +114,11 @@ export function FloatingChat() {
                     )}>
                       {msg.content}
                     </div>
+                    {msg.role === "assistant" && (msg.model || msg.tokens) && (
+                      <div className="text-[10px] text-muted-foreground/70 ml-2 mt-0.5">
+                        _(Generiert von: {msg.model || "Unbekannt"}{msg.tokens ? ` - ${msg.tokens} Tokens` : ""})_
+                      </div>
+                    )}
                     {msg.isPendingConfirmation && msg.role === "assistant" && (
                       <div className="flex items-center gap-2 mt-2">
                         <Button size="sm" onClick={() => handleSubmit(undefined, "Ja")} disabled={chatMutation.isPending} className="bg-signal-mint hover:bg-signal-mint/80 text-background">

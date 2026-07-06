@@ -1,12 +1,10 @@
 "use client";
 
 import * as React from "react";
-import { Plus, RefreshCw, Check } from "lucide-react";
+import { RefreshCw, Check } from "lucide-react";
 import { useQueryClient } from "@tanstack/react-query";
 import { Button } from "@/components/ui/button";
-import { QuickAddDialog } from "@/components/dashboard/quick-add-dialog";
 import { MobileMenuButton } from "./mobile-nav";
-import { syncNow } from "@/lib/sync/sync-engine";
 import { format } from "date-fns";
 import { de } from "@/lib/i18n/date-locale";
 import { cn } from "@/lib/utils/cn";
@@ -16,32 +14,15 @@ export function TopBar() {
   const [now, setNow] = React.useState<Date>(new Date());
   const [syncing, setSyncing] = React.useState(false);
   const [justSynced, setJustSynced] = React.useState(false);
-  const [quickOpen, setQuickOpen] = React.useState(false);
 
   React.useEffect(() => {
     const id = setInterval(() => setNow(new Date()), 60_000);
     return () => clearInterval(id);
   }, []);
 
-  React.useEffect(() => {
-    const onKey = (e: KeyboardEvent) => {
-      if ((e.metaKey || e.ctrlKey) && e.key.toLowerCase() === "k") {
-        e.preventDefault();
-        setQuickOpen(true);
-      }
-    };
-    window.addEventListener("keydown", onKey);
-    return () => window.removeEventListener("keydown", onKey);
-  }, []);
-
   const onRefreshAll = async () => {
     setSyncing(true);
     try {
-      // 1. Lokale Sync-Engine (Outbox push/pull fuer Todos/Projects)
-      await syncNow().catch(() => undefined);
-      // 2. Externe Datenquellen anstossen (Garmin via Trigger-File)
-      await fetch("/api/sync/refresh-all", { method: "POST" }).catch(() => undefined);
-      // 3. Alle TanStack-Queries invalidieren → Calendar, Mail, Health, Habits, Coach etc.
       await qc.invalidateQueries();
       setJustSynced(true);
       setTimeout(() => setJustSynced(false), 2000);
@@ -72,8 +53,8 @@ export function TopBar() {
             size="icon"
             onClick={onRefreshAll}
             disabled={syncing}
-            aria-label="Alles neu laden (Garmin, Kalender, Mail, Todos)"
-            title="Alle Daten neu laden"
+            aria-label="Neu laden"
+            title="Daten neu laden"
           >
             {justSynced ? (
               <Check className="h-4 w-4 text-emerald-400" />
@@ -81,14 +62,8 @@ export function TopBar() {
               <RefreshCw className={cn("h-4 w-4", syncing && "animate-spin")} />
             )}
           </Button>
-          <Button onClick={() => setQuickOpen(true)} size="sm" className="gap-1.5">
-            <Plus className="h-4 w-4" />
-            <span className="hidden sm:inline">Neu</span>
-            <kbd className="hidden md:inline ml-1 text-[10px] opacity-70">&#8984;K</kbd>
-          </Button>
         </div>
       </div>
-      <QuickAddDialog open={quickOpen} onOpenChange={setQuickOpen} />
     </header>
   );
 }

@@ -3,27 +3,10 @@
 import * as React from "react";
 import Link from "next/link";
 import { usePathname } from "next/navigation";
-import { useSession, signOut } from "next-auth/react";
-import {
-  LayoutDashboard,
-  CheckSquare,
-  FolderKanban,
-  Calendar,
-  HeartPulse,
-  Mail,
-  Notebook,
-  Settings,
-  Sparkles,
-  LogOut,
-  Repeat,
-  CalendarRange,
-} from "lucide-react";
+import { LayoutDashboard, Sparkles } from "lucide-react";
 import { cn } from "@/lib/utils/cn";
-
 function UserFooter({ onNavigate }: { onNavigate?: () => void }) {
-  const { data: session } = useSession();
-  if (!session?.user) return null;
-  const email = session.user.email ?? "";
+  const email = process.env.NEXT_PUBLIC_USER_NAME || "User";
   const initials = email[0]?.toUpperCase() ?? "?";
 
   return (
@@ -34,16 +17,6 @@ function UserFooter({ onNavigate }: { onNavigate?: () => void }) {
       <div className="flex-1 min-w-0">
         <p className="text-xs font-medium truncate" title={email}>{email}</p>
       </div>
-      <button
-        onClick={() => {
-          onNavigate?.();
-          void signOut({ callbackUrl: "/signin" });
-        }}
-        className="p-1.5 rounded hover:bg-accent text-muted-foreground hover:text-foreground"
-        aria-label="Abmelden"
-      >
-        <LogOut className="h-3.5 w-3.5" />
-      </button>
     </div>
   );
 }
@@ -61,26 +34,9 @@ interface NavItem {
 
 export const NAV_ITEMS: NavItem[] = [
   { href: "/", label: "Dashboard", icon: LayoutDashboard, mobileNav: true },
-  { href: "/todos", label: "ToDos", icon: CheckSquare, mobileNav: true },
-  { href: "/projects", label: "Projekte", icon: FolderKanban, mobileNav: true },
-  { href: "/calendar", label: "Kalender", icon: Calendar, mobileNav: true },
-  {
-    href: "/health",
-    label: "Health",
-    icon: HeartPulse,
-    mobileNav: true,
-    children: [
-      { href: "/health/wochenplan", label: "Wochenplanung", icon: CalendarRange },
-    ],
-  },
-  { href: "/mail", label: "Mail", icon: Mail },
-  { href: "/habits", label: "Habits", icon: Repeat },
-  { href: "/notes", label: "Notizen", icon: Notebook, soon: true },
-  { href: "/coach", label: "Daily Coach", icon: Sparkles, soon: true },
 ];
 
-// Einstellungen separat — wird ganz unten gerendert.
-const SETTINGS_ITEM: NavItem = { href: "/settings", label: "Einstellungen", icon: Settings };
+const SETTINGS_ITEM: NavItem | null = null;
 
 export function SidebarContent({ onNavigate }: { onNavigate?: () => void }) {
   const path = usePathname();
@@ -152,7 +108,7 @@ export function SidebarContent({ onNavigate }: { onNavigate?: () => void }) {
         })}
       </nav>
       <div className="px-3 pb-2 pt-2 border-t border-border">
-        {(() => {
+        {SETTINGS_ITEM && (() => {
           const active = path === SETTINGS_ITEM.href || path.startsWith(SETTINGS_ITEM.href);
           const Icon = SETTINGS_ITEM.icon;
           return (

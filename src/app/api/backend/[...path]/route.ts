@@ -1,63 +1,81 @@
-import { NextRequest, NextResponse } from "next/server";
+import { NextRequest } from "next/server";
 
-export async function GET(req: NextRequest, { params }: { params: Promise<{ path: string[] }> }) {
-  return proxyRequest(req, await params);
+const HOP_BY_HOP_HEADERS = new Set([
+  "connection",
+  "content-length",
+  "keep-alive",
+  "transfer-encoding",
+  "host",
+]);
+
+function backendBaseUrl(): string {
+  const url = process.env.API_URL;
+  if (!url) {
+    throw new Error("API_URL environment variable is not set");
+  }
+  return url.replace(/\/$/, ""); // Remove trailing slash if present
 }
 
-export async function POST(req: NextRequest, { params }: { params: Promise<{ path: string[] }> }) {
-  return proxyRequest(req, await params);
-}
+async function proxy(
+  request: NextRequest,
+  { params }: { params: Promise<{ path: string[] }> },
+): Promise<Response> {
+  const { path } = await params;
+  const incomingUrl = new URL(request.url);
+  const targetUrl = `${backendBaseUrl()}/api/${path.join("/")}${incomingUrl.search}`;
 
-export async function PUT(req: NextRequest, { params }: { params: Promise<{ path: string[] }> }) {
-  return proxyRequest(req, await params);
-}
+  const headers = new Headers();
+  request.headers.forEach((value, key) => {
+    if (!HOP_BY_HOP_HEADERS.has(key.toLowerCase())) {
+      headers.set(key, value);
+    }
+  });
 
-export async function PATCH(req: NextRequest, { params }: { params: Promise<{ path: string[] }> }) {
-  return proxyRequest(req, await params);
-}
+  const token = process.env.VITALITYAI_WEBHOOK_TOKEN;
+  if (token) {
+    headers.set("x-webhook-token", token);
+  } else {
+    console.warn("VITALITYAI_WEBHOOK_TOKEN is not set in environment");
+  }
 
-export async function DELETE(req: NextRequest, { params }: { params: Promise<{ path: string[] }> }) {
-  return proxyRequest(req, await params);
-}
-
-async function proxyRequest(req: NextRequest, params: { path: string[] }) {
-  const apiUrl = process.env.VITALITYAI_API_URL || "http://127.0.0.1:8100";
-  const webhookToken = process.env.VITALITYAI_WEBHOOK_TOKEN || "";
-
-  // The path array contains everything after /api/backend/
-  const backendPath = params.path.join("/");
-  
-  // Keep query parameters
-  const url = new URL(req.url);
-  const searchParams = url.search;
-  
-  const targetUrl = `${apiUrl}/${backendPath}${searchParams}`;
-
-  const headers = new Headers(req.headers);
-  headers.set("X-Webhook-Token", webhookToken);
-  // Ensure host is not passed along (prevents SNI/Host issues with backend)
-  headers.delete("host");
+  const hasBody = request.method !== "GET" && request.method !== "HEAD";
+  const body = hasBody ? await request.arrayBuffer() : undefined;
 
   try {
-    const body = req.method !== "GET" && req.method !== "HEAD" ? await req.text() : undefined;
-    
-    const res = await fetch(targetUrl, {
-      method: req.method,
-      headers: headers,
-      body: body,
+    const upstream = await fetch(targetUrl, {
+      method: request.method,
+      headers,
+      body,
       cache: "no-store",
+      redirect: "manual",
     });
 
-    const responseHeaders = new Headers(res.headers);
-    responseHeaders.delete("content-encoding"); // Let Next.js handle compression
+    const responseHeaders = new Headers();
+    upstream.headers.forEach((value, key) => {
+      if (!HOP_BY_HOP_HEADERS.has(key.toLowerCase())) {
+        responseHeaders.set(key, value);
+      }
+    });
 
-    return new NextResponse(res.body, {
-      status: res.status,
-      statusText: res.statusText,
+    return new Response(upstream.body, {
+      status: upstream.status,
+      statusText: upstream.statusText,
       headers: responseHeaders,
     });
   } catch (error) {
     console.error("Proxy error to", targetUrl, error);
-    return NextResponse.json({ error: "Internal Proxy Error" }, { status: 502 });
+    return new Response(JSON.stringify({ error: "Backend unreachable" }), {
+      status: 502,
+      headers: { "Content-Type": "application/json" },
+    });
   }
 }
+
+export {
+  proxy as DELETE,
+  proxy as GET,
+  proxy as HEAD,
+  proxy as PATCH,
+  proxy as POST,
+  proxy as PUT,
+};

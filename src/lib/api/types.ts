@@ -598,6 +598,8 @@ export interface components {
              * @default []
              */
             actions: components["schemas"]["ChatAction"][];
+            model?: string | null;
+            tokens?: number | null;
         };
         /** CompetitionCreateRequest */
         CompetitionCreateRequest: {

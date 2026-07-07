@@ -307,6 +307,11 @@ export default function DashboardPage() {
                           <p className="text-sm md:text-xs text-muted-foreground mt-1">
                             {format(new Date(pw.scheduled_date), "EEEE, dd.MM.", { locale: de })} • {pw.duration_minutes} min • {pw.intensity}
                           </p>
+                          {pw.instructions && (
+                            <p className="text-sm md:text-xs text-muted-foreground/80 mt-2 italic border-l-2 border-border/50 pl-2">
+                              {pw.instructions}
+                            </p>
+                          )}
                         </div>
                         <Button variant="ghost" size="icon" className="h-8 w-8 text-muted-foreground hover:text-foreground relative z-10" asChild title="Als ICS herunterladen">
                           <a href={`/api/backend/v1/dashboard/calendar/${pw.id}.ics`} download>

@@ -601,6 +601,17 @@ export interface components {
             model?: string | null;
             tokens?: number | null;
         };
+        /** ChatHistoryItem */
+        ChatHistoryItem: {
+            role: string;
+            content: string;
+            model?: string | null;
+            tokens?: number | null;
+        };
+        /** ChatHistoryResponse */
+        ChatHistoryResponse: {
+            messages: components["schemas"]["ChatHistoryItem"][];
+        };
         /** CompetitionCreateRequest */
         CompetitionCreateRequest: {
             /** Name */

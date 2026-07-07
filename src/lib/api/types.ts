@@ -744,6 +744,7 @@ export interface components {
             /** Predictions */
             predictions: components["schemas"]["RacePredictionResponse"][];
             health: components["schemas"]["DailyHealthMetricResponse"] | null;
+            performance_index?: components["schemas"]["PerformanceIndexResponse"] | null;
             /** Stats */
             stats: {
                 [key: string]: components["schemas"]["WorkoutStatsResponse"];
@@ -886,6 +887,21 @@ export interface components {
             intensity: string;
             /** Instructions */
             instructions?: string | null;
+        };
+        /** PerformanceIndexResponse */
+        PerformanceIndexResponse: {
+            /** Score */
+            score: number | null;
+            /** Confidence */
+            confidence: number;
+            /** Pillars */
+            pillars: {
+                [key: string]: number | null;
+            };
+            /** Acwr Capped */
+            acwr_capped: boolean;
+            /** Used Sources */
+            used_sources: string[];
         };
         /** PlannedWorkoutResponse */
         PlannedWorkoutResponse: {

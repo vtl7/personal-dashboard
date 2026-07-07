@@ -10,6 +10,7 @@ import { de } from "@/lib/i18n/date-locale";
 import { Activity, Download, CheckCircle2, HeartPulse, Target, TrendingUp, AlertTriangle, ActivitySquare, Brain, ListOrdered, CalendarDays, RefreshCw } from "lucide-react";
 import { SourceBadge } from "@/components/ui/source-badge";
 import { cn } from "@/lib/utils/cn";
+import { PerformanceIndexBlock } from "@/components/dashboard/performance-index-block";
 
 function formatPace(secondsPerKm: number | null | undefined) {
   if (!secondsPerKm) return "—";
@@ -84,6 +85,7 @@ export default function DashboardPage() {
     workouts,
     stats,
     predictions,
+    performance_index,
   } = data;
 
   return (
@@ -374,6 +376,8 @@ export default function DashboardPage() {
         {/* Längsspalte Rechts: Tagesform, Fitness, Volumen */}
         <div className="lg:col-span-4 flex flex-col gap-6">
           
+          <PerformanceIndexBlock data={performance_index} />
+
           {/* Block A: Tagesform */}
           <Card>
             <CardHeader className="pb-3 border-b border-border/50">

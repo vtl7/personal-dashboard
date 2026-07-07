@@ -683,6 +683,8 @@ export interface components {
             sleep_score: number | null;
             /** Weight Kg */
             weight_kg: number | null;
+            /** Weight Date */
+            weight_date?: string | null;
         };
         /** DailyRecommendationResponse */
         DailyRecommendationResponse: {
@@ -1132,6 +1134,9 @@ export interface components {
             duration: number;
             /** Distance */
             distance: number;
+            endurance_distance?: number;
+            endurance_duration?: number;
+            strength_duration?: number;
         };
         /** WorkoutSummary */
         WorkoutSummary: {

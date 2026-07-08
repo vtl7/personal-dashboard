@@ -1156,8 +1156,26 @@ export interface components {
             /** Distance */
             distance: number;
             endurance_distance?: number;
+            /**
+             * Endurance Duration
+             * @default 0
+             */
             endurance_duration?: number;
+            /**
+             * Strength Duration
+             * @default 0
+             */
             strength_duration?: number;
+            /**
+             * Category Durations
+             * @default {}
+             */
+            category_durations?: Record<string, number>;
+            /**
+             * Category Distances
+             * @default {}
+             */
+            category_distances?: Record<string, number>;
         };
         /** WorkoutSummary */
         WorkoutSummary: {

@@ -42,6 +42,63 @@ function formatDistanceInt(meters: number | null | undefined) {
   return `${Math.round(meters / 1000)} km`;
 }
 
+function VolumeStats({ stat }: { stat: any }) {
+  if (!stat) return <div className="flex gap-3 mt-1"><p className="text-lg md:text-base font-semibold">—</p></div>;
+  
+  const formatHours = (minutes: number) => {
+    if (!minutes) return "0h";
+    if (minutes < 60) return `${Math.round(minutes)}m`;
+    return `${(minutes / 60).toFixed(1).replace('.0', '')}h`;
+  };
+
+  if (!stat.category_durations || Object.keys(stat.category_durations).length === 0) {
+    return (
+      <div className="flex gap-3 flex-wrap mt-1">
+        <p className="text-lg md:text-base font-semibold">{Math.round(stat.endurance_distance ?? stat.distance ?? 0)} km<span className="text-xs font-normal text-muted-foreground ml-0.5">🏃</span></p>
+        <p className="text-lg md:text-base font-semibold">{formatHours(stat.strength_duration ?? 0)}<span className="text-xs font-normal text-muted-foreground ml-0.5">💪</span></p>
+      </div>
+    );
+  }
+
+  const emojiMap: Record<string, string> = {
+    RUNNING: "🏃",
+    STRENGTH: "💪",
+    SWIMMING: "🏊",
+    MOBILITY: "🧘",
+    BOXING: "🥊",
+    HIIT: "🔥",
+    CARDIO_OTHER: "🚴",
+    OTHER: "🔄",
+  };
+
+  const categories = Object.keys(stat.category_durations).sort((a,b) => stat.category_durations[b] - stat.category_durations[a]);
+
+  return (
+    <div className="flex gap-3 flex-wrap mt-1">
+      {categories.map(cat => {
+        const dur = stat.category_durations[cat]; // minutes
+        const dist = stat.category_distances?.[cat]; // km
+        const emoji = emojiMap[cat] || "🏃";
+        
+        if (dist && dist > 0 && cat !== "STRENGTH" && cat !== "MOBILITY" && cat !== "HIIT") {
+          return (
+            <p key={cat} className="text-lg md:text-base font-semibold" title={`${cat}: ${formatHours(dur)}`}>
+              {Math.round(dist)} km<span className="text-xs font-normal text-muted-foreground ml-0.5">{emoji}</span>
+            </p>
+          );
+        } else if (dur > 0) {
+          return (
+            <p key={cat} className="text-lg md:text-base font-semibold" title={cat}>
+              {formatHours(dur)}<span className="text-xs font-normal text-muted-foreground ml-0.5">{emoji}</span>
+            </p>
+          );
+        }
+        return null;
+      })}
+    </div>
+  );
+}
+
 export default function DashboardPage() {
   const { data, isLoading, isError, error, refetch } = useDashboardData();
 
@@ -540,33 +597,21 @@ export default function DashboardPage() {
               <div className="grid grid-cols-2 divide-x divide-y divide-border/50 border-b border-border/50">
                 <div className="p-4 space-y-1">
                   <p className="text-sm md:text-xs text-muted-foreground flex justify-between">Woche <span>{stats?.week?.count || 0}x</span></p>
-                  <div className="flex gap-3">
-                    <p className="text-lg md:text-base font-semibold">{formatDistanceInt(stats?.week?.endurance_distance ?? stats?.week?.distance)}<span className="text-xs font-normal text-muted-foreground ml-0.5">🏃</span></p>
-                    <p className="text-lg md:text-base font-semibold">{formatDurationH(stats?.week?.strength_duration ?? 0)}<span className="text-xs font-normal text-muted-foreground ml-0.5">💪</span></p>
-                  </div>
+                  <VolumeStats stat={stats?.week} />
                 </div>
                 <div className="p-4 space-y-1">
                   <p className="text-sm md:text-xs text-muted-foreground flex justify-between">Monat <span>{stats?.month?.count || 0}x</span></p>
-                  <div className="flex gap-3">
-                    <p className="text-lg md:text-base font-semibold">{formatDistanceInt(stats?.month?.endurance_distance ?? stats?.month?.distance)}<span className="text-xs font-normal text-muted-foreground ml-0.5">🏃</span></p>
-                    <p className="text-lg md:text-base font-semibold">{formatDurationH(stats?.month?.strength_duration ?? 0)}<span className="text-xs font-normal text-muted-foreground ml-0.5">💪</span></p>
-                  </div>
+                  <VolumeStats stat={stats?.month} />
                 </div>
               </div>
               <div className="grid grid-cols-2 divide-x divide-border/50">
                 <div className="p-4 space-y-1 bg-background/50">
                   <p className="text-sm md:text-xs text-muted-foreground flex justify-between">Jahr <span>{stats?.year?.count || 0}x</span></p>
-                  <div className="flex gap-3">
-                    <p className="text-lg md:text-base font-semibold">{formatDistanceInt(stats?.year?.endurance_distance ?? stats?.year?.distance)}<span className="text-xs font-normal text-muted-foreground ml-0.5">🏃</span></p>
-                    <p className="text-lg md:text-base font-semibold">{formatDurationH(stats?.year?.strength_duration ?? 0)}<span className="text-xs font-normal text-muted-foreground ml-0.5">💪</span></p>
-                  </div>
+                  <VolumeStats stat={stats?.year} />
                 </div>
                 <div className="p-4 space-y-1 bg-background/50">
                   <p className="text-sm md:text-xs text-muted-foreground flex justify-between">Gesamt <span>{stats?.total?.count || 0}x</span></p>
-                  <div className="flex gap-3">
-                    <p className="text-lg md:text-base font-semibold">{formatDistanceInt(stats?.total?.endurance_distance ?? stats?.total?.distance)}<span className="text-xs font-normal text-muted-foreground ml-0.5">🏃</span></p>
-                    <p className="text-lg md:text-base font-semibold">{formatDurationH(stats?.total?.strength_duration ?? 0)}<span className="text-xs font-normal text-muted-foreground ml-0.5">💪</span></p>
-                  </div>
+                  <VolumeStats stat={stats?.total} />
                 </div>
               </div>
             </CardContent>

@@ -221,7 +221,7 @@ export default function DashboardPage() {
                 <div className="p-4 border-b border-border/50 bg-background/50">
                   <h4 className="text-sm md:text-xs font-semibold text-muted-foreground uppercase tracking-wider mb-3 flex items-center justify-between">
                     <span>Lauf-Prognosen</span>
-                    <SourceBadge source="RNZ" />
+                    <SourceBadge source="RNZ" timestamp={analytics?.source_updated_at} />
                   </h4>
                   {predictions && predictions.length > 0 ? (
                     <div className="space-y-3">
@@ -395,19 +395,19 @@ export default function DashboardPage() {
             <CardContent className="p-4 grid grid-cols-2 gap-4">
               <div className="space-y-1">
                 <p className="text-sm md:text-xs text-muted-foreground flex items-center gap-1">
-                  HRV <SourceBadge source="AH" />
+                  HRV <SourceBadge source="AH" timestamp={health?.source_updated_at} />
                 </p>
                 <p className="text-xl font-semibold">{health?.hrv_value ? `${Math.round(health.hrv_value)} ms` : "—"}</p>
               </div>
               <div className="space-y-1">
                 <p className="text-sm md:text-xs text-muted-foreground flex items-center gap-1">
-                  Ruhepuls <SourceBadge source="AH" />
+                  Ruhepuls <SourceBadge source="AH" timestamp={health?.source_updated_at} />
                 </p>
                 <p className="text-xl font-semibold">{health?.resting_heart_rate ? `${Math.round(health.resting_heart_rate)} bpm` : "—"}</p>
               </div>
               <div className="space-y-1">
                 <p className="text-sm md:text-xs text-muted-foreground flex items-center gap-1">
-                  Schlaf <SourceBadge source="SLP" />
+                  Schlaf <SourceBadge source="SLP" timestamp={sleep?.source_updated_at} />
                 </p>
                 <p className="text-xl font-semibold">
                   {sleep?.duration_minutes ? formatDuration(sleep.duration_minutes * 60) : "—"}
@@ -445,7 +445,7 @@ export default function DashboardPage() {
               </div>
               <div className="space-y-1">
                 <p className="text-sm md:text-xs text-muted-foreground flex items-center justify-between">
-                  <span className="flex items-center gap-1">Gewicht <SourceBadge source="AH" /></span>
+                  <span className="flex items-center gap-1">Gewicht <SourceBadge source="AH" timestamp={health?.source_updated_at} /></span>
                 </p>
                 <p className="text-xl font-semibold">{health?.weight_kg ? `${health.weight_kg.toFixed(1)} kg` : "—"}</p>
                 {health?.weight_date && (
@@ -463,7 +463,7 @@ export default function DashboardPage() {
                   <ActivitySquare className="h-4 w-4 text-vital-cyan" />
                   Fitnesszustand
                 </span>
-                <SourceBadge source="RNZ" />
+                <SourceBadge source="RNZ" timestamp={analytics?.source_updated_at} />
               </CardTitle>
             </CardHeader>
             <CardContent className="p-4 space-y-5">

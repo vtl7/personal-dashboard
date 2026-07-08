@@ -667,6 +667,8 @@ export interface components {
             acute_chronic_workload_ratio: number | null;
             /** Marathon Shape Percent */
             marathon_shape_percent: number | null;
+            /** Source Updated At */
+            source_updated_at?: string | null;
         };
         /** DailyHealthMetricResponse */
         DailyHealthMetricResponse: {
@@ -685,6 +687,8 @@ export interface components {
             weight_kg: number | null;
             /** Weight Date */
             weight_date?: string | null;
+            /** Source Updated At */
+            source_updated_at?: string | null;
         };
         /** DailyRecommendationResponse */
         DailyRecommendationResponse: {

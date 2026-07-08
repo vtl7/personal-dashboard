@@ -50,7 +50,7 @@ export function SidebarContent({ onNavigate }: { onNavigate?: () => void }) {
             </span>
           </div>
           <div>
-            <p className="font-bold leading-none">Dashboard</p>
+            <p className="font-bold leading-none">VitalityAI</p>
             {process.env.NEXT_PUBLIC_USER_NAME?.trim() && (
               <p className="text-xs text-muted-foreground mt-0.5">{process.env.NEXT_PUBLIC_USER_NAME.trim()}</p>
             )}

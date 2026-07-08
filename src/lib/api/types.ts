@@ -598,6 +598,19 @@ export interface components {
              * @default []
              */
             actions: components["schemas"]["ChatAction"][];
+            model?: string | null;
+            tokens?: number | null;
+        };
+        /** ChatHistoryItem */
+        ChatHistoryItem: {
+            role: string;
+            content: string;
+            model?: string | null;
+            tokens?: number | null;
+        };
+        /** ChatHistoryResponse */
+        ChatHistoryResponse: {
+            messages: components["schemas"]["ChatHistoryItem"][];
         };
         /** CompetitionCreateRequest */
         CompetitionCreateRequest: {
@@ -670,6 +683,8 @@ export interface components {
             sleep_score: number | null;
             /** Weight Kg */
             weight_kg: number | null;
+            /** Weight Date */
+            weight_date?: string | null;
         };
         /** DailyRecommendationResponse */
         DailyRecommendationResponse: {
@@ -729,6 +744,7 @@ export interface components {
             /** Predictions */
             predictions: components["schemas"]["RacePredictionResponse"][];
             health: components["schemas"]["DailyHealthMetricResponse"] | null;
+            performance_index?: components["schemas"]["PerformanceIndexResponse"] | null;
             /** Stats */
             stats: {
                 [key: string]: components["schemas"]["WorkoutStatsResponse"];
@@ -738,6 +754,7 @@ export interface components {
              * @default []
              */
             competitions: components["schemas"]["CompetitionResponse"][];
+            active_llm_model?: string | null;
         };
         /** DashboardGoalResponse */
         DashboardGoalResponse: {
@@ -871,6 +888,21 @@ export interface components {
             intensity: string;
             /** Instructions */
             instructions?: string | null;
+        };
+        /** PerformanceIndexResponse */
+        PerformanceIndexResponse: {
+            /** Score */
+            score: number | null;
+            /** Confidence */
+            confidence: number;
+            /** Pillars */
+            pillars: {
+                [key: string]: number | null;
+            };
+            /** Acwr Capped */
+            acwr_capped: boolean;
+            /** Used Sources */
+            used_sources: string[];
         };
         /** PlannedWorkoutResponse */
         PlannedWorkoutResponse: {
@@ -1119,6 +1151,9 @@ export interface components {
             duration: number;
             /** Distance */
             distance: number;
+            endurance_distance?: number;
+            endurance_duration?: number;
+            strength_duration?: number;
         };
         /** WorkoutSummary */
         WorkoutSummary: {

@@ -37,3 +37,20 @@ export function useChat() {
     mutationFn: sendChatMessage,
   });
 }
+
+export type ChatHistoryResponse = components["schemas"]["ChatHistoryResponse"];
+
+export async function fetchChatHistory(): Promise<ChatHistoryResponse> {
+  const res = await fetch("/api/backend/chat/history");
+  if (!res.ok) {
+    throw new Error(`Failed to fetch chat history: ${res.statusText}`);
+  }
+  return res.json();
+}
+
+export function useChatHistory() {
+  return useQuery({
+    queryKey: ["chatHistory"],
+    queryFn: fetchChatHistory,
+  });
+}

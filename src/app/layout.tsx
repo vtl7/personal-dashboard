@@ -6,7 +6,7 @@ const APP_NAME = process.env.NEXT_PUBLIC_APP_NAME ?? "Personal Dashboard";
 
 export const metadata: Metadata = {
   title: APP_NAME,
-  description: "Persoenliches Dashboard fuer ToDos, Health, Kalender und mehr.",
+  description: "Persönliches Dashboard für ToDos, Health, Kalender und mehr.",
   manifest: "/manifest.webmanifest",
   appleWebApp: { capable: true, statusBarStyle: "black-translucent", title: "Dashboard" },
 };

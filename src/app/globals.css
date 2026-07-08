@@ -140,8 +140,6 @@
 @media (prefers-reduced-motion: reduce) {
   .animate-checkbox-pop,
   .animate-check-draw,
-  .animate-todo-complete,
-  .todo-strike,
   .animate-fade-slide-in,
   .animate-ring-fill,
   .animate-pulse-soft { animation: none !important; }

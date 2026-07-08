@@ -2,10 +2,15 @@ import type { Metadata, Viewport } from "next";
 import "./globals.css";
 import { Providers } from "./providers";
 
-const APP_NAME = process.env.NEXT_PUBLIC_APP_NAME ?? "VitalityAI";
+export const dynamic = "force-dynamic";
+
+const APP_NAME = "VitalityAI";
 
 export const metadata: Metadata = {
-  title: APP_NAME,
+  title: {
+    default: APP_NAME,
+    template: `%s | ${APP_NAME}`,
+  },
   description: "VitalityAI - Personal Health & Productivity Assistant",
 };
 

@@ -6,7 +6,6 @@ export type LifeArea = "PRIVATE" | "FH" | "BUSINESS";
 
 export type Priority = "LOW" | "MEDIUM" | "HIGH" | "URGENT";
 
-export type TaskStatus = "TODO" | "IN_PROGRESS" | "WAITING" | "DONE" | "CANCELLED";
 
 export const LIFE_AREAS: { value: LifeArea; label: string; color: string }[] = [
   { value: "PRIVATE", label: "Privat", color: "#60A5FA" },

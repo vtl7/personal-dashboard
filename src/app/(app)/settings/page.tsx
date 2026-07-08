@@ -140,7 +140,7 @@ export default function SettingsPage() {
         <CardContent>
           <p className="text-xs text-muted-foreground">
             Geplant: ungelesene Mails nach Account getrennt, &laquo;Needs Reply&raquo;-Filter,
-            Schnellantwort direkt vom Dashboard, automatische Verknuepfung mit Projekten/ToDos.
+            Schnellantwort direkt vom Dashboard, automatische Verknuepfung mit Projekten.
           </p>
         </CardContent>
       </Card>

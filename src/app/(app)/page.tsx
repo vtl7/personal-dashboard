@@ -86,6 +86,7 @@ export default function DashboardPage() {
     stats,
     predictions,
     performance_index,
+    active_llm_model,
   } = data;
 
   return (
@@ -144,10 +145,15 @@ export default function DashboardPage() {
           {recommendation && (
             <Card className="border-l-4 border-l-vital-violet shadow-sm bg-card overflow-hidden">
               <CardHeader className="bg-vital-violet/5 pb-4 border-b border-border/50">
-                <CardTitle className="flex items-center gap-2 text-xl md:text-lg text-vital-violet">
-                  <Brain className="h-5 w-5" />
-                  Coach Empfehlung
+                <CardTitle className="flex items-center gap-2 text-xl md:text-lg text-vital-violet w-full">
+                  <Brain className="h-5 w-5 shrink-0" />
+                  <span>Coach Empfehlung</span>
                   <SourceBadge source="Coach" />
+                  {active_llm_model && (
+                    <Badge variant="outline" className="ml-auto text-[10px] font-mono font-normal text-muted-foreground border-border/50 hidden sm:inline-flex truncate max-w-[200px]" title={active_llm_model}>
+                      {active_llm_model}
+                    </Badge>
+                  )}
                 </CardTitle>
                 <CardDescription className="text-foreground/80 font-medium">
                   {recommendation.summary || "Keine Zusammenfassung verfügbar"}

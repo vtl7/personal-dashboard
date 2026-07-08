@@ -754,6 +754,7 @@ export interface components {
              * @default []
              */
             competitions: components["schemas"]["CompetitionResponse"][];
+            active_llm_model?: string | null;
         };
         /** DashboardGoalResponse */
         DashboardGoalResponse: {

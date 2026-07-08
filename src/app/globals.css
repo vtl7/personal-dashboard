@@ -83,6 +83,10 @@
   .scrollbar-thin::-webkit-scrollbar-thumb { @apply bg-border rounded-full; }
   .safe-bottom { padding-bottom: env(safe-area-inset-bottom); }
   .safe-top { padding-top: env(safe-area-inset-top); }
+  .main-content-height {
+    height: calc(100vh - 56px); /* 100vh minus TopBar (h-14 = 56px) */
+    overflow-y: auto;
+  }
 }
 
 /* === Animations === */
@@ -103,24 +107,6 @@
   animation: check-draw 220ms ease-out forwards;
 }
 
-@keyframes todo-complete {
-  0%   { background-color: transparent; }
-  30%  { background-color: hsl(var(--primary) / 0.15); }
-  100% { background-color: transparent; }
-}
-.animate-todo-complete { animation: todo-complete 700ms ease-out; }
-
-@keyframes slide-strikethrough {
-  from { background-size: 0% 1.5px; }
-  to   { background-size: 100% 1.5px; }
-}
-.todo-strike {
-  background-image: linear-gradient(currentColor, currentColor);
-  background-position: 0 50%;
-  background-repeat: no-repeat;
-  background-size: 100% 1.5px;
-  animation: slide-strikethrough 280ms ease-out;
-}
 
 @keyframes fade-slide-in {
   from { opacity: 0; transform: translateY(6px); }

@@ -2,13 +2,11 @@ import type { Metadata, Viewport } from "next";
 import "./globals.css";
 import { Providers } from "./providers";
 
-const APP_NAME = process.env.NEXT_PUBLIC_APP_NAME ?? "Personal Dashboard";
+const APP_NAME = process.env.NEXT_PUBLIC_APP_NAME ?? "VitalityAI";
 
 export const metadata: Metadata = {
   title: APP_NAME,
-  description: "Persönliches Dashboard für ToDos, Health, Kalender und mehr.",
-  manifest: "/manifest.webmanifest",
-  appleWebApp: { capable: true, statusBarStyle: "black-translucent", title: "Dashboard" },
+  description: "VitalityAI - Personal Health & Productivity Assistant",
 };
 
 export const viewport: Viewport = {

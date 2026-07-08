@@ -1,3 +1,4 @@
+export const dynamic = "force-dynamic";
 import { Sidebar } from "@/components/layout/sidebar";
 import { TopBar } from "@/components/layout/top-bar";
 import { MobileBottomNav } from "@/components/layout/mobile-nav";

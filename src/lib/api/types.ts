@@ -903,8 +903,8 @@ export interface components {
             pillars: {
                 [key: string]: number | null;
             };
-            /** Acwr Capped */
-            acwr_capped: boolean;
+            /** High Acute Load */
+            high_acute_load: boolean;
             /** Used Sources */
             used_sources: string[];
         };

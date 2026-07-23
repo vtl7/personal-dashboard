@@ -72,10 +72,10 @@ export function PerformanceIndexBlock({ data }: PerformanceIndexBlockProps) {
           </div>
         </div>
 
-        {data.acwr_capped && (
+        {data.high_acute_load && (
           <div className="mb-4 bg-signal-amber/10 border border-signal-amber/20 rounded-lg p-3 flex items-start gap-2 text-sm text-signal-amber">
             <AlertTriangle className="h-4 w-4 shrink-0 mt-0.5" />
-            <p>Score wurde durch hohe akute Belastung (A:C Ratio) limitiert.</p>
+            <p>Hohe akute Belastung (A:C-Ratio &gt; 1,5) — Verletzungsrisiko beachten. Der Erholungs-Score bleibt davon unberührt.</p>
           </div>
         )}
 

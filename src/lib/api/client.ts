@@ -54,3 +54,59 @@ export function useChatHistory() {
     queryFn: fetchChatHistory,
   });
 }
+
+export interface LlmConfig {
+  primary_provider: string;
+  primary_model_id: string;
+  fallback_provider: string | null;
+  fallback_model_id: string | null;
+  catalog: Record<string, string[]>;
+}
+
+export type LlmConfigUpdate = Omit<LlmConfig, "catalog">;
+
+export async function fetchLlmConfig(): Promise<LlmConfig> {
+  const res = await fetch("/api/backend/v1/settings/llm");
+  if (!res.ok) {
+    throw new Error(`Failed to fetch LLM config: ${res.statusText}`);
+  }
+  return res.json();
+}
+
+export function useLlmConfig() {
+  return useQuery({
+    queryKey: ["llmConfig"],
+    queryFn: fetchLlmConfig,
+  });
+}
+
+export async function updateLlmConfig(data: LlmConfigUpdate): Promise<LlmConfig> {
+  const res = await fetch("/api/backend/v1/settings/llm", {
+    method: "PUT",
+    headers: { "Content-Type": "application/json" },
+    body: JSON.stringify(data),
+  });
+  if (!res.ok) {
+    let errorDetail = res.statusText;
+    try {
+      const errorData = await res.json();
+      if (errorData.detail) {
+        errorDetail = typeof errorData.detail === "string" ? errorData.detail : JSON.stringify(errorData.detail);
+      }
+    } catch (e) {
+      // Ignore JSON parse error if response is not JSON
+    }
+    throw new Error(errorDetail);
+  }
+  return res.json();
+}
+
+export function useUpdateLlmConfig() {
+  const queryClient = useQueryClient();
+  return useMutation({
+    mutationFn: updateLlmConfig,
+    onSuccess: () => {
+      queryClient.invalidateQueries({ queryKey: ["llmConfig"] });
+    },
+  });
+}

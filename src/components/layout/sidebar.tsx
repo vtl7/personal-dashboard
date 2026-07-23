@@ -3,7 +3,7 @@
 import * as React from "react";
 import Link from "next/link";
 import { usePathname } from "next/navigation";
-import { LayoutDashboard, Sparkles } from "lucide-react";
+import { LayoutDashboard, Sparkles, Settings } from "lucide-react";
 import { cn } from "@/lib/utils/cn";
 function UserFooter({ onNavigate }: { onNavigate?: () => void }) {
   const email = process.env.NEXT_PUBLIC_USER_NAME || "User";
@@ -36,7 +36,11 @@ export const NAV_ITEMS: NavItem[] = [
   { href: "/", label: "Dashboard", icon: LayoutDashboard, mobileNav: true },
 ];
 
-const SETTINGS_ITEM: NavItem | null = null;
+const SETTINGS_ITEM: NavItem | null = {
+  href: "/settings",
+  label: "Einstellungen",
+  icon: Settings,
+};
 
 export function SidebarContent({ onNavigate }: { onNavigate?: () => void }) {
   const path = usePathname();

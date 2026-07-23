@@ -11,6 +11,7 @@ import { Activity, Download, CheckCircle2, HeartPulse, Target, TrendingUp, Alert
 import { SourceBadge } from "@/components/ui/source-badge";
 import { cn } from "@/lib/utils/cn";
 import { PerformanceIndexBlock } from "@/components/dashboard/performance-index-block";
+import { MetricInfo } from "@/components/ui/metric-info";
 
 function formatPace(secondsPerKm: number | null | undefined) {
   if (!secondsPerKm) return "—";
@@ -452,19 +453,19 @@ export default function DashboardPage() {
             <CardContent className="p-4 grid grid-cols-2 gap-4">
               <div className="space-y-1">
                 <p className="text-sm md:text-xs text-muted-foreground flex items-center gap-1">
-                  HRV <SourceBadge source="AH" timestamp={health?.source_updated_at} />
+                  HRV <MetricInfo metricKey="hrv" /> <SourceBadge source="AH" timestamp={health?.source_updated_at} />
                 </p>
                 <p className="text-xl font-semibold">{health?.hrv_value ? `${Math.round(health.hrv_value)} ms` : "—"}</p>
               </div>
               <div className="space-y-1">
                 <p className="text-sm md:text-xs text-muted-foreground flex items-center gap-1">
-                  Ruhepuls <SourceBadge source="AH" timestamp={health?.source_updated_at} />
+                  Ruhepuls <MetricInfo metricKey="resting_heart_rate" /> <SourceBadge source="AH" timestamp={health?.source_updated_at} />
                 </p>
                 <p className="text-xl font-semibold">{health?.resting_heart_rate ? `${Math.round(health.resting_heart_rate)} bpm` : "—"}</p>
               </div>
               <div className="space-y-1">
                 <p className="text-sm md:text-xs text-muted-foreground flex items-center gap-1">
-                  Schlaf <SourceBadge source="SLP" timestamp={sleep?.source_updated_at} />
+                  Schlaf <MetricInfo metricKey="sleep_duration" /> <SourceBadge source="SLP" timestamp={sleep?.source_updated_at} />
                 </p>
                 <p className="text-xl font-semibold">
                   {sleep?.duration_minutes ? formatDuration(sleep.duration_minutes * 60) : "—"}
@@ -502,7 +503,7 @@ export default function DashboardPage() {
               </div>
               <div className="space-y-1">
                 <p className="text-sm md:text-xs text-muted-foreground flex items-center justify-between">
-                  <span className="flex items-center gap-1">Gewicht <SourceBadge source="AH" timestamp={health?.source_updated_at} /></span>
+                  <span className="flex items-center gap-1">Gewicht <MetricInfo metricKey="weight" /> <SourceBadge source="AH" timestamp={health?.source_updated_at} /></span>
                 </p>
                 <p className="text-xl font-semibold">{health?.weight_kg ? `${health.weight_kg.toFixed(1)} kg` : "—"}</p>
                 {health?.weight_date && (
@@ -528,19 +529,19 @@ export default function DashboardPage() {
                 <>
                   <div className="grid grid-cols-2 gap-4">
                     <div className="space-y-1">
-                      <p className="text-sm md:text-xs text-muted-foreground">VO2max (effektiv)</p>
+                      <p className="text-sm md:text-xs text-muted-foreground flex items-center gap-1">VO2max (effektiv) <MetricInfo metricKey="effective_vo2max" /></p>
                       <p className="text-xl font-semibold text-vital-cyan">{analytics.effective_vo2max?.toFixed(1) || "—"}</p>
                     </div>
                     <div className="space-y-1">
-                      <p className="text-sm md:text-xs text-muted-foreground">Fitness (CTL)</p>
+                      <p className="text-sm md:text-xs text-muted-foreground flex items-center gap-1">Fitness (CTL) <MetricInfo metricKey="fitness_ctl" /></p>
                       <p className="text-xl font-semibold">{analytics.fitness_ctl ? Math.round(analytics.fitness_ctl) : "—"}</p>
                     </div>
                     <div className="space-y-1">
-                      <p className="text-sm md:text-xs text-muted-foreground">Ermüdung (ATL)</p>
+                      <p className="text-sm md:text-xs text-muted-foreground flex items-center gap-1">Ermüdung (ATL) <MetricInfo metricKey="fatigue_atl" /></p>
                       <p className="text-xl font-semibold">{analytics.fatigue_atl ? Math.round(analytics.fatigue_atl) : "—"}</p>
                     </div>
                     <div className="space-y-1">
-                      <p className="text-sm md:text-xs text-muted-foreground">Form (TSB)</p>
+                      <p className="text-sm md:text-xs text-muted-foreground flex items-center gap-1">Form (TSB) <MetricInfo metricKey="performance_tsb" /></p>
                       <p className={cn("text-xl font-semibold", 
                         (analytics.performance_tsb && analytics.performance_tsb > 0) ? "text-signal-mint" : 
                         (analytics.performance_tsb && analytics.performance_tsb < -20) ? "text-signal-rose" : "text-foreground"
@@ -550,7 +551,7 @@ export default function DashboardPage() {
                     </div>
                     <div className="space-y-1 col-span-2 border-t border-border/50 pt-4 mt-1">
                       <div className="flex items-center justify-between">
-                        <p className="text-sm md:text-xs text-muted-foreground">A:C Ratio</p>
+                        <p className="text-sm md:text-xs text-muted-foreground flex items-center gap-1">A:C Ratio <MetricInfo metricKey="acwr" /></p>
                         <p className={cn("text-base md:text-sm font-semibold", 
                           (analytics.acute_chronic_workload_ratio && analytics.acute_chronic_workload_ratio > 1.3) ? "text-signal-rose" : 
                           (analytics.acute_chronic_workload_ratio && analytics.acute_chronic_workload_ratio < 0.8) ? "text-signal-amber" : "text-signal-mint"

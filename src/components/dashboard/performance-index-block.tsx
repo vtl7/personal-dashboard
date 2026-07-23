@@ -7,6 +7,7 @@ import { SourceBadge, SourceType } from "@/components/ui/source-badge";
 import { CollapsibleCard } from "@/components/ui/collapsible-card";
 import { Activity, AlertTriangle, Info, Zap } from "lucide-react";
 import { cn } from "@/lib/utils/cn";
+import { MetricInfo } from "@/components/ui/metric-info";
 
 type PerformanceIndexResponse = components["schemas"]["PerformanceIndexResponse"];
 
@@ -53,6 +54,7 @@ export function PerformanceIndexBlock({ data }: PerformanceIndexBlockProps) {
           <div className="flex items-center gap-2 text-muted-foreground font-medium uppercase tracking-wider text-sm mb-2">
             <Zap className={cn("h-5 w-5", colorClass)} />
             Performance Index
+            <MetricInfo metricKey="performance_index" />
             {data.used_sources?.map((s) => (
               <SourceBadge key={s} source={s as SourceType} />
             ))}

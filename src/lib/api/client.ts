@@ -5,6 +5,42 @@ export type DashboardData = components["schemas"]["DashboardDataResponse"];
 export type ChatRequest = components["schemas"]["ChatRequest"];
 export type ChatResponse = components["schemas"]["ChatResponse"];
 
+export interface GlossaryEntry {
+  key?: string;
+  metric?: string;
+  name?: string;
+  label?: string;
+  // Backend glossary fields (GET /api/v1/glossary): short = concise,
+  // long = detailed explanation, source_badge = e.g. "AH".
+  short?: string;
+  long?: string;
+  description?: string;
+  explanation?: string;
+  typical_range?: string;
+  range?: string;
+  direction?: string;
+  unit?: string;
+  source_badge?: string;
+  source_url?: string;
+  source?: string;
+}
+
+export async function fetchGlossary(): Promise<GlossaryEntry[]> {
+  const res = await fetch("/api/backend/v1/glossary");
+  if (!res.ok) {
+    throw new Error(`Failed to fetch glossary: ${res.statusText}`);
+  }
+  return res.json();
+}
+
+export function useGlossary() {
+  return useQuery({
+    queryKey: ["glossary"],
+    queryFn: fetchGlossary,
+    staleTime: 1000 * 60 * 60 * 24, // 24 hours (glossary rarely changes)
+  });
+}
+
 export async function fetchDashboardData(): Promise<DashboardData> {
   const res = await fetch("/api/backend/v1/dashboard/data");
   if (!res.ok) {

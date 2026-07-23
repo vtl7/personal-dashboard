@@ -11,7 +11,7 @@ import { TrainingProfileForm } from "@/components/settings/training-profile-form
 import { KeyLiftsForm } from "@/components/settings/key-lifts-form";
 import { DataExport } from "@/components/settings/data-export";
 import { PushNotificationsCard } from "@/components/settings/push-notifications-card";
-
+import { LlmSettingsCard } from "@/components/settings/llm-settings-card";
 interface AccountStatus {
   email: string;
   kind: "PRIVATE" | "BUSINESS";
@@ -144,6 +144,8 @@ export default function SettingsPage() {
           </p>
         </CardContent>
       </Card>
+
+      <LlmSettingsCard />
 
       <Card>
         <CardHeader>

@@ -977,6 +977,12 @@ export interface components {
             freshness?: number | null;
             /** Daytime Tiredness */
             daytime_tiredness?: number | null;
+            /** Muscle Soreness */
+            muscle_soreness?: number | null;
+            /** Stress */
+            stress?: number | null;
+            /** Mood */
+            mood?: number | null;
             /** Notes Morning */
             notes_morning?: string | null;
             /** Notes Evening */

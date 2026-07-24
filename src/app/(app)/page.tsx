@@ -11,6 +11,7 @@ import { Activity, Download, CheckCircle2, HeartPulse, Target, TrendingUp, Alert
 import { SourceBadge } from "@/components/ui/source-badge";
 import { cn } from "@/lib/utils/cn";
 import { PerformanceIndexBlock } from "@/components/dashboard/performance-index-block";
+import { AdaptationCard } from "@/components/dashboard/adaptation-card";
 import { MetricInfo } from "@/components/ui/metric-info";
 
 function formatPace(secondsPerKm: number | null | undefined) {
@@ -441,6 +442,7 @@ export default function DashboardPage() {
         <div className="lg:col-span-4 flex flex-col gap-6">
           
           <PerformanceIndexBlock data={performance_index} />
+          <AdaptationCard />
 
           {/* Block A: Tagesform */}
           <Card>

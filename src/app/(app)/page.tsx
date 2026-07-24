@@ -470,24 +470,42 @@ export default function DashboardPage() {
                 <p className="text-xl font-semibold">
                   {sleep?.duration_minutes ? formatDuration(sleep.duration_minutes * 60) : "—"}
                 </p>
-                {sleep && (sleep.sleep_quality != null || sleep.wake_count != null) && (
+                {sleep && (sleep.sleep_quality != null || sleep.wake_count != null || sleep.muscle_soreness != null || sleep.stress != null || sleep.mood != null) && (
                   <div className="pt-1 text-xs text-muted-foreground flex flex-col gap-0.5">
                     {sleep.sleep_quality != null && (
                       <div className="flex justify-between">
                         <span>Qualität:</span>
-                        <span className="font-medium text-foreground">{sleep.sleep_quality}/5</span>
+                        <span className="font-medium text-foreground">{sleep.sleep_quality}/10</span>
                       </div>
                     )}
                     {sleep.freshness != null && (
                       <div className="flex justify-between">
                         <span>Frische:</span>
-                        <span className="font-medium text-foreground">{sleep.freshness}/5</span>
+                        <span className="font-medium text-foreground">{sleep.freshness}/10</span>
                       </div>
                     )}
                     {sleep.daytime_tiredness != null && (
                       <div className="flex justify-between">
                         <span>Müdigkeit:</span>
-                        <span className="font-medium text-foreground">{sleep.daytime_tiredness}/5</span>
+                        <span className="font-medium text-foreground">{sleep.daytime_tiredness}/10</span>
+                      </div>
+                    )}
+                    {sleep.muscle_soreness != null && (
+                      <div className="flex justify-between">
+                        <span>Muskelkater:</span>
+                        <span className="font-medium text-foreground">{sleep.muscle_soreness}/10</span>
+                      </div>
+                    )}
+                    {sleep.stress != null && (
+                      <div className="flex justify-between">
+                        <span>Stress:</span>
+                        <span className="font-medium text-foreground">{sleep.stress}/10</span>
+                      </div>
+                    )}
+                    {sleep.mood != null && (
+                      <div className="flex justify-between">
+                        <span>Stimmung:</span>
+                        <span className="font-medium text-foreground">{sleep.mood}/10</span>
                       </div>
                     )}
                     {(sleep.wake_count != null || sleep.wake_total_minutes != null) && (

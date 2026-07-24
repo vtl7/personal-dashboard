@@ -41,6 +41,32 @@ export function useGlossary() {
   });
 }
 
+export interface AdaptationNote {
+  signal_type: string;
+  severity: number;
+  window_end_date: string;
+  facts: string[];
+  suggested_action: string;
+  created_at: string;
+}
+
+export async function fetchAdaptationNotes(): Promise<AdaptationNote[]> {
+  const res = await fetch("/api/backend/v1/adaptation/notes");
+  if (!res.ok) {
+    throw new Error(`Failed to fetch adaptation notes: ${res.statusText}`);
+  }
+  return res.json();
+}
+
+export function useAdaptationNotes() {
+  return useQuery({
+    queryKey: ["adaptationNotes"],
+    queryFn: fetchAdaptationNotes,
+    staleTime: 1000 * 60 * 5, // 5 minutes
+    retry: false,
+  });
+}
+
 export async function fetchDashboardData(): Promise<DashboardData> {
   const res = await fetch("/api/backend/v1/dashboard/data");
   if (!res.ok) {

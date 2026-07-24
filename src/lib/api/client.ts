@@ -146,3 +146,26 @@ export function useUpdateLlmConfig() {
     },
   });
 }
+
+export interface VersionResponse {
+  version: string;
+  commit?: string;
+  built_at?: string;
+}
+
+export async function fetchVersion(): Promise<VersionResponse> {
+  const res = await fetch("/api/backend/v1/version");
+  if (!res.ok) {
+    throw new Error(`Failed to fetch version: ${res.statusText}`);
+  }
+  return res.json();
+}
+
+export function useVersion() {
+  return useQuery({
+    queryKey: ["version"],
+    queryFn: fetchVersion,
+    staleTime: 1000 * 60 * 60 * 24, // 24 hours
+    retry: false, // Don't spam retries if the endpoint isn't deployed yet
+  });
+}

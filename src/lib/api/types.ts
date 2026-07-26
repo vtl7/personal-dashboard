@@ -1212,6 +1212,8 @@ export interface components {
             average_cadence: number | null;
             /** Is Indoor */
             is_indoor: boolean | null;
+            rpe?: number | null;
+            rpe_source?: string | null;
         };
         /** WorkoutUpgradeRequest */
         WorkoutUpgradeRequest: {

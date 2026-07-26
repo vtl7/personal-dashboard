@@ -195,3 +195,24 @@ export function useVersion() {
     retry: false, // Don't spam retries if the endpoint isn't deployed yet
   });
 }
+
+export async function submitWorkoutRpe(input: { workout_id: string; rpe: number }): Promise<void> {
+  const res = await fetch("/api/backend/v1/feedback/answer", {
+    method: "POST",
+    headers: { "Content-Type": "application/json" },
+    body: JSON.stringify(input),
+  });
+  if (!res.ok) {
+    throw new Error(`Failed to submit RPE: ${res.statusText}`);
+  }
+}
+
+export function useSubmitWorkoutRpe() {
+  const queryClient = useQueryClient();
+  return useMutation({
+    mutationFn: submitWorkoutRpe,
+    onSuccess: () => {
+      queryClient.invalidateQueries({ queryKey: ["dashboardData"] });
+    },
+  });
+}

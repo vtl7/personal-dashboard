@@ -13,6 +13,7 @@ import { cn } from "@/lib/utils/cn";
 import { PerformanceIndexBlock } from "@/components/dashboard/performance-index-block";
 import { AdaptationCard } from "@/components/dashboard/adaptation-card";
 import { MetricInfo } from "@/components/ui/metric-info";
+import { RpeRating } from "@/components/dashboard/rpe-rating";
 
 function formatPace(secondsPerKm: number | null | undefined) {
   if (!secondsPerKm) return "—";
@@ -413,20 +414,25 @@ export default function DashboardPage() {
               {workouts && workouts.length > 0 ? (
                 <div className="divide-y divide-border/50">
                   {workouts.slice(0, 5).map((w) => (
-                    <div key={w.workout_id} className="p-4 flex items-center justify-between hover:bg-muted/30 transition-colors">
-                      <div className="flex flex-col gap-1">
-                        <span className="font-medium text-base md:text-sm">{w.workout_type}</span>
-                        <span className="text-sm md:text-xs text-muted-foreground">{format(new Date(w.started_at), "dd.MM.yyyy HH:mm")}</span>
-                      </div>
-                      <div className="flex items-center gap-6 text-right">
+                    <div key={w.workout_id} className="p-4 hover:bg-muted/30 transition-colors">
+                      <div className="flex items-center justify-between">
                         <div className="flex flex-col gap-1">
-                          <span className="text-base md:text-sm font-medium">{formatDistance(w.distance_meters)}</span>
-                          <span className="text-sm md:text-xs text-muted-foreground">{formatDuration(w.duration_seconds)}</span>
+                          <span className="font-medium text-base md:text-sm">{w.workout_type}</span>
+                          <span className="text-sm md:text-xs text-muted-foreground">{format(new Date(w.started_at), "dd.MM.yyyy HH:mm")}</span>
                         </div>
-                        <div className="flex flex-col gap-1 w-20">
-                          <span className="text-base md:text-sm font-mono">{formatPace(w.average_pace_seconds_per_km)}</span>
-                          <span className="text-sm md:text-xs text-muted-foreground">{w.average_heart_rate ? `${Math.round(w.average_heart_rate)} bpm` : "—"}</span>
+                        <div className="flex items-center gap-6 text-right">
+                          <div className="flex flex-col gap-1">
+                            <span className="text-base md:text-sm font-medium">{formatDistance(w.distance_meters)}</span>
+                            <span className="text-sm md:text-xs text-muted-foreground">{formatDuration(w.duration_seconds)}</span>
+                          </div>
+                          <div className="flex flex-col gap-1 w-20">
+                            <span className="text-base md:text-sm font-mono">{formatPace(w.average_pace_seconds_per_km)}</span>
+                            <span className="text-sm md:text-xs text-muted-foreground">{w.average_heart_rate ? `${Math.round(w.average_heart_rate)} bpm` : "—"}</span>
+                          </div>
                         </div>
+                      </div>
+                      <div className="mt-2">
+                        <RpeRating workoutId={w.workout_id} rpe={w.rpe} rpeSource={w.rpe_source} />
                       </div>
                     </div>
                   ))}
